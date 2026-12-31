@@ -101,7 +101,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px;
 
 <header class="kop">
   <div class="kop-binnen">
-    <h1>Financieel<b> alert!</b> — marketingpakket</h1>
+    <h1>FINANCIEEL ALERT — marketingpakket</h1>
     <p>Deelteksten, carrousel, story, flyer en handtekeningbanner voor één kantoor</p>
     <nav>
       <a href="site/">Home</a>
@@ -349,18 +349,16 @@ Geen pensioen via je werkgever? Bouw het zelf op</textarea>
     ctx.textAlign = uitlijning || "left";
     var licht = grootte + "px Archivo, Helvetica, Arial, sans-serif";
     var vet = "800 " + grootte + "px Archivo, Helvetica, Arial, sans-serif";
-    ctx.font = "300 " + licht;
-    var w1 = ctx.measureText("Financieel").width;
     ctx.font = vet;
-    var w2 = ctx.measureText(" alert!").width;
+    var w1 = ctx.measureText("FINANCIEEL").width;
+    ctx.font = vet;
+    var w2 = ctx.measureText(" ALERT").width;
     var start = uitlijning === "center" ? x - (w1 + w2) / 2 : x;
     ctx.textAlign = "left";
-    ctx.font = "300 " + licht;
-    ctx.fillStyle = WIT;
-    ctx.fillText("Financieel", start, y);
     ctx.font = vet;
-    ctx.fillStyle = GOUD;
-    ctx.fillText(" alert!", start + w1, y);
+    ctx.fillStyle = WIT;
+    ctx.fillText("FINANCIEEL", start, y);
+    ctx.fillText(" ALERT", start + w1, y);
   }
 
   function qrCanvas(url, grootte) {

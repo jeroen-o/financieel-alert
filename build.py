@@ -356,7 +356,7 @@ def body(data, mc) -> str:
     <tr><td class="pad kopbalk" bgcolor="{MERK_BLAUW}" style="background-color:{MERK_BLAUW}; padding:22px 32px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td class="stack" valign="middle"><p style="margin:0; font-size:24px; line-height:30px; font-weight:700; color:#ffffff;">Financieel<span style="color:{MERK_GOUD};"> alert!</span></p></td>
+          <td class="stack" valign="middle"><p style="margin:0; font-size:24px; line-height:30px; font-weight:700; color:#ffffff; text-transform:uppercase;">Financieel Alert</p></td>
           <td class="stack rechts" valign="middle" align="right"><p style="margin:0; font-size:14px; line-height:20px; color:#ffffff; text-align:right;">{editie}</p></td>
         </tr>
       </table>
