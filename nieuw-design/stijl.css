@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+:root{--navy:#0B2A5B;--blue:#12407F;--teal:#2ED3C6;--teald:#0A7F78;--mint:#DDF6F2;--coral:#FF7A59;--peach:#FFE9E1;--peachd:#A63A1E;--sky:#E6EEFA;--sand:#F6F4EF;--ink:#14213D;--mute:#55627A;--line:#E4E2DC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--navy);letter-spacing:-.025em;line-height:1.12;font-weight:800}
+p{color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--mint);color:#07655F}
+.tag.sky{background:var(--sky);color:var(--blue)}
+.tag.peach{background:var(--peach);color:var(--peachd)}
+.tag.alert{background:var(--coral);color:var(--navy)}
+.tag.alert:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font-weight:700;padding:13px 24px;border-radius:99px;font-size:16px;border:0;font-family:inherit;cursor:pointer}
+.btn.teal{background:var(--teal);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.more{font-weight:700;color:#08706A;font-size:16px}
+.ico{width:48px;height:48px;border-radius:24px 24px 24px 8px;display:grid;place-items:center;background:var(--mint);color:#07655F;flex:none}
+.ico.sky{background:var(--sky);color:var(--blue)}
+.ico.peach{background:var(--peach);color:var(--peachd)}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{font-size:14px;color:var(--mute);font-weight:500}
+.bubble{border-radius:28px 28px 28px 8px}
+
+/* toegankelijkheid (WCAG 2.2 AA): zichtbare focus op elke ondergrond, ruimte rond vaste balken, minder beweging op verzoek */
+html{scroll-padding-top:96px;scroll-padding-bottom:96px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 7px #fff}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

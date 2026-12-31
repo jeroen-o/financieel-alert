@@ -23,6 +23,7 @@ bibliotheek.html    archief, Word-import
 edities.html        overzicht, gevoed door edities/overzicht.json
 huisstijl.html      logo, favicon, kleuren, contrast
 marketing.html      deelteksten, carrousel, story, flyer
+nieuw-design.html   ontwerpvoorstel nieuwe huisstijl; bestanden in nieuw-design/ (nog niet doorgevoerd)
 site/               publieke homepage en nieuwssite (nieuws-data.js)
 build.py            bouwt edities; import_wxr.py leest een WordPress-export in
 edities/            <nr>_<code>.json en <nr>_<code>/foto's/img1..4.jpg

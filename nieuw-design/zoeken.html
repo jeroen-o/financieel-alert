@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoeken – Financieel Alert</title>
+<link rel="icon" href="logo/beeldmerk.svg"><link rel="stylesheet" href="stijl.css">
+<style>
+.c{max-width:1200px;margin:0 auto;padding:0 32px}
+svg.i,button svg,.s svg,.links svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav.top{background:#fff}
+nav.top .c{display:flex;align-items:center;gap:40px;height:84px}
+nav.top img{height:40px;width:auto}
+.menu{display:flex;gap:28px;font-weight:600;color:var(--navy);flex:1;justify-content:center;font-size:16px}
+.menu a{padding:6px 0;border-bottom:3px solid transparent}.menu a[aria-current=page]{color:#08706A;border-bottom-color:#08706A}
+.hero{background:var(--navy);position:relative;overflow:hidden;padding:56px 0 60px}
+.hero:before,.hero:after{content:"";position:absolute;transform:rotate(45deg);border-radius:90px}
+.hero:before{width:520px;height:520px;right:-160px;top:-260px;background:var(--blue)}
+.hero:after{width:22px;height:22px;right:300px;top:70px;background:var(--coral);border-radius:50%;transform:none}
+.hero .c{position:relative;z-index:1}
+.hero h1{color:#fff;font-size:50px;margin-bottom:10px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:#C9D6EC;font-size:19px}
+.s{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:8px 8px 8px 26px;max-width:720px;margin-top:28px;color:var(--mute);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.s:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+.s input:focus-visible{outline:0;box-shadow:none}
+.s input{flex:1;border:0;font:600 19px inherit;font-family:inherit;font-size:19px;font-weight:600;color:var(--ink);min-width:0}
+.sugg{display:flex;gap:8px;margin-top:18px;align-items:center;color:#C9D6EC;font-size:15px;flex-wrap:wrap}
+.sugg button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;padding:6px 14px;font:600 15px 'Figtree',sans-serif;cursor:pointer}
+.lay{display:grid;grid-template-columns:1fr 330px;gap:32px;padding-top:40px;padding-bottom:64px;align-items:start}
+.side{background:#fff;border-radius:24px;padding:24px}
+.side h2{color:var(--navy);font-size:16px;margin-bottom:12px;letter-spacing:0}
+#filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.f{display:flex;gap:8px;border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:99px;font:600 15.5px 'Figtree',sans-serif;color:var(--ink);cursor:pointer;margin-bottom:2px}
+.f span{color:var(--mute);font-weight:500}
+.f.on{background:var(--navy);color:#fff;border-color:var(--navy)}.f.on span{color:var(--teal)}
+.f:not(.on):hover{border-color:var(--navy)}#list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select{width:auto;border-radius:99px;padding:11px 12px;border:1.5px solid #768196;border-radius:12px;font:500 15px 'Figtree',sans-serif;color:var(--ink);background:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bar h2{font-size:24px}
+.res{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .15s,box-shadow .15s}
+.res:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(11,42,91,.1)}
+.res .row{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.res h3{font-size:22px;margin-bottom:6px;letter-spacing:-.015em}
+.res p{font-size:16px}
+mark{background:#C4F1EB;color:var(--navy);border-radius:4px;padding:0 3px}
+.res.big{grid-column:1/-1;flex-direction:row;padding:12px;gap:0;align-items:center}
+.res.big img{width:42%;height:270px;object-fit:cover;object-position:50% 40%;border-radius:16px;display:block}
+.res.big .in{padding:14px 18px 14px 28px}
+.res.big h3{font-size:27px}
+.res.big .more{display:inline-block;margin-top:12px}
+.help{background:var(--peach);padding:28px;margin-bottom:16px}
+.help h2{font-size:25px;margin:16px 0 8px}
+.help p{color:#5E4A45;font-size:16px;margin-bottom:20px}
+.help .ico{background:#fff}
+.help .btn{width:100%;justify-content:center}
+.links a{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-weight:600;color:var(--navy);font-size:16px}
+.links a:first-of-type{border:0;padding-top:2px}
+.links svg{color:var(--teald)}
+.sub{background:var(--teal);padding:28px;margin-top:16px}
+.sub h2{font-size:23px;margin-bottom:8px}.sub label{display:block;font-weight:700;color:var(--navy);font-size:15px;margin:0 0 6px 4px}.sub p{color:var(--navy);font-size:15.5px;margin-bottom:16px}
+.sub input{width:100%;border:0;border-radius:99px;padding:13px 18px;font:500 15px 'Figtree',sans-serif;margin-bottom:10px}
+.sub .btn{width:100%;justify-content:center}
+footer a{text-decoration:underline}
+.empty{background:#fff;border-radius:24px;padding:40px;text-align:center;display:none}
+footer{background:var(--navy);color:#C9D6EC;font-size:15px}
+footer .c{display:flex;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:32px;gap:20px;flex-wrap:wrap}
+footer img{height:34px;width:auto}
+@media(max-width:1000px){.lay{grid-template-columns:1fr}}
+@media(max-width:760px){.lay{grid-template-columns:1fr}.hero:after{display:none}.menu{flex-wrap:wrap;gap:6px 18px;justify-content:flex-start;order:3;flex-basis:100%}nav.top .c{flex-wrap:wrap;height:auto;padding-top:14px;padding-bottom:10px;gap:10px 20px}nav.top .c{justify-content:space-between}nav.top img{height:30px}.hero h1{font-size:36px}#list{grid-template-columns:1fr}.res.big{flex-direction:column}.res.big img{width:100%;height:200px}.res.big .in{padding:18px 10px 8px}.bar{flex-direction:column;align-items:flex-start;gap:10px}.c{padding-left:18px;padding-right:18px}}
+</style></head><body>
+<nav class="top" aria-label="Hoofdmenu"><div class="c"><img src="logo/logo-kleur.svg" alt="Financieel Alert">
+<div class="menu"><a href="#">Actueel</a><a href="#">Wonen</a><a href="#" aria-current="page">Verzekeren</a><a href="#">Later</a><a href="#">Geld</a></div>
+<a class="btn" href="#">Contact met adviseur</a></div></nav>
+<section class="hero"><div class="c"><h1>Waar ben je naar <span>op zoek?</span></h1>
+<p>Helder antwoord op je vragen over wonen, verzekeren en geld.</p>
+<form class="s" onsubmit="event.preventDefault();run()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" value="schade" aria-label="Zoekterm" autocomplete="off"><button class="btn" type="submit">Zoeken</button></form>
+<div class="sugg">Vaak gezocht:<button type="button" onclick="go('storm')">storm</button><button onclick="go('auto')">auto</button><button onclick="go('lekkage')">lekkage</button><button onclick="go('hypotheek')">hypotheek</button></div></div></section>
+<main class="c lay">
+<section><div class="bar"><h2><span id="count" role="status"></span></h2><select id="sort" aria-label="Sorteren" onchange="run()"><option value="r">Meest relevant</option><option value="n">Nieuwste eerst</option></select></div><div id="filters" role="group" aria-label="Filter op onderwerp"></div><div id="list"></div>
+<div class="empty" id="empty"><h3>Niets gevonden</h3><p>Probeer een ander woord of stel je vraag aan je adviseur.</p></div></section>
+<aside class="right">
+<div class="help bubble"><div class="ico peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h2>Heb je nu schade?</h2><p>Meld het direct bij ons. We helpen je stap voor stap verder.</p><a class="btn" href="#">Schade melden <span aria-hidden="true">→</span></a></div>
+<div class="side links"><h2>Snel regelen</h2><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Mijn polissen bekijken</a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Afspraak maken</a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Bel je adviseur</a></div>
+<form class="sub bubble" onsubmit="event.preventDefault()"><h2>Blijf op de hoogte</h2><p>Ontvang Financieel Alert in je mailbox.</p><label for="mail">Je e-mailadres</label><input id="mail" type="email" name="email" autocomplete="email" required><button class="btn" type="submit">Aanmelden</button></form>
+</aside></main>
+<footer><div class="c"><img src="logo/logo-op-donker.svg" alt="Financieel Alert"><span>Aangeboden door Naam Advieskantoor</span><span><a href="#">Privacy</a> · <a href="#">Disclaimer</a> · <a href="#">Contact</a></span></div></footer>
+<script>
+const IC={shield:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',drop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/></svg>',bike:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l3 8H6M9 5h3"/></svg>',home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7"/><path d="M7.5 11h6M7.5 13.5h6"/></svg>',doc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'};
+const A=[
+{t:'Schade in of om je huis: dit doe je als eerste',d:'Van een lekkage tot inbraak. Met dit stappenplan weet je wat je moet doen en welke gegevens je nodig hebt om schade te melden.',c:'Verzekeren',m:4,dt:'2026-12-18',i:'shield',img:'img/woning.jpg'},
+{t:'Stormschade aan je dak of schuur',d:'Welke verzekering dekt schade door een zware storm? En wanneer geldt wind eigenlijk als storm?',c:'Wonen',m:3,dt:'2026-12-10',i:'wind'},
+{t:'Lekkage bij de buren: wie betaalt de schade?',d:'Waterschade zorgt vaak voor discussie. Zo zit het meestal met de verdeling tussen buren en verzekeraars.',c:'Wonen',m:3,dt:'2026-11-26',i:'drop'},
+{t:'Autoschade en je schadevrije jaren',d:'Een kleine schade zelf betalen kan soms voordeliger zijn. Lees waar je op let voordat je claimt.',c:'Auto & fiets',m:4,dt:'2026-12-03',i:'car'},
+{t:'E-bike beschadigd of gestolen?',d:'Check of je fiets apart verzekerd is en wat je doet bij schade of diefstal.',c:'Auto & fiets',m:2,dt:'2026-11-12',i:'bike'},
+
+{t:'Je hypotheek oversluiten: waar let je op?',d:'Een lagere rente klinkt aantrekkelijk, maar reken ook de kosten mee.',c:'Wonen',m:5,dt:'2026-12-15',i:'home'},
+{t:'Een buffer opbouwen voor onverwachte kosten',d:'Zo bepaal je hoeveel spaargeld je achter de hand wilt houden.',c:'Geld',m:3,dt:'2026-12-01',i:'coin'}];
+const COL={'Verzekeren':'','Wonen':'sky','Auto & fiets':'peach','Gezin':'','Geld':'sky'};
+let cat='Alles';const q=document.getElementById('q');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(s,w){if(!w)return esc(s);const r=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.split(r).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')}
+function go(w){q.value=w;cat='Alles';run()}
+function setc(c){cat=c;run();const b=[...document.querySelectorAll('#filters .f')].find(x=>x.dataset.c===c);if(b)b.focus()}
+function fmt(d){return new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})}
+function run(){const w=q.value.trim(),l=w.toLowerCase();
+let r=A.filter(a=>(a.t+' '+a.d+' '+a.c).toLowerCase().includes(l));
+const cs={};r.forEach(a=>cs[a.c]=(cs[a.c]||0)+1);if(cat!=='Alles'&&!cs[cat])cat='Alles';
+document.getElementById('filters').innerHTML=[['Alles',r.length],...Object.entries(cs)].map(([c,n])=>`<button type="button" class="f ${c===cat?'on':''}" data-c="${c}" aria-pressed="${c===cat}" onclick="setc('${c}')">${c}<span>${n}</span></button>`).join('');
+if(cat!=='Alles')r=r.filter(a=>a.c===cat);
+if(document.getElementById('sort').value==='n')r=[...r].sort((a,b)=>b.dt.localeCompare(a.dt));
+document.getElementById('count').textContent=r.length+(r.length===1?' resultaat':' resultaten')+(w?' voor “'+w+'”':'');
+document.getElementById('empty').style.display=r.length?'none':'block';
+document.getElementById('list').innerHTML=r.map((a,i)=>{const k=COL[a.c];const body=`<div class="row"><span class="tag ${k}">${a.c}</span><span class="meta">${fmt(a.dt)} · ${a.m} min</span></div><h3>${hl(a.t,w)}</h3><p>${esc(a.d)}</p>`;
+return i===0&&a.img?`<a class="res big" href="#"><img src="${a.img}" alt=""><div class="in">${body}<span class="more">Lees het stappenplan <span aria-hidden="true">→</span></span></div></a>`:`<a class="res" href="#"><span class="ico ${k}">${IC[a.i]}</span><div>${body}</div></a>`}).join('')}
+q.addEventListener('input',run);run();
+</script></body></html>

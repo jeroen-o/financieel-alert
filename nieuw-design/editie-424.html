@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financieel Alert – editie 424 in het nieuwe ontwerp</title>
+<link rel="icon" href="logo/beeldmerk.svg"><link rel="stylesheet" href="stijl.css">
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 48px}
+.pre{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding:0 8px 14px}
+.pre a{text-decoration:underline}
+.head{background:#fff;border-radius:28px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.head img{height:40px;width:auto;display:block}
+.partner{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);line-height:1.3}
+.partner b{display:block;color:var(--navy);font-size:15px}
+.slot{width:42px;height:42px;border:2px dashed #B8C2D3;border-radius:12px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#7B879C;text-align:center;line-height:1}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;border-radius:28px 28px 28px 8px;margin-bottom:14px}
+.hero:after{content:"";position:absolute;right:-120px;top:-150px;width:380px;height:380px;background:var(--blue);transform:rotate(45deg);border-radius:80px}
+.hero .txt{position:relative;z-index:1;padding:40px 40px 34px}
+.hero h1{color:#fff;font-size:44px;margin:18px 0 14px;max-width:520px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:#C9D6EC;font-size:18px;max-width:500px}
+.hero .ph{position:relative;z-index:1;margin:0 14px 14px;height:330px;border-radius:20px 20px 20px 4px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.chip{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:99px;padding:9px 16px 9px 10px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;color:var(--navy)}
+.chip i{width:28px;height:28px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teald)}
+.chip svg,.quick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border-radius:28px;padding:34px 40px;margin-bottom:14px}
+.intro{display:flex;gap:20px;align-items:flex-start}
+.av{width:60px;height:60px;border-radius:50% 50% 50% 12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none}
+.av svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.intro h2{font-size:21px;margin-bottom:6px;letter-spacing:-.01em}
+.intro .sig{margin-top:10px;font-weight:700;color:var(--navy);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.toc a{border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:600;color:var(--navy)}
+.feat{padding:14px}
+.feat img{width:100%;height:290px;object-fit:cover;border-radius:20px;display:block}
+.feat .in{padding:24px 26px 20px}
+.row{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.feat h2{font-size:31px;margin-bottom:12px}
+.mean{background:var(--mint);border-radius:20px 20px 20px 6px;padding:20px 24px;margin:22px 0 24px}
+.mean h3{color:#07655F;font-size:16px;margin-bottom:8px;letter-spacing:0}
+.mean li{list-style:none;display:flex;gap:10px;margin:6px 0;color:var(--ink);font-size:16.5px}
+.mean svg{width:20px;height:20px;flex:none;margin-top:3px;fill:none;stroke:var(--teald);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:26px 8px 16px}
+.sec h2{font-size:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid .card.breed{grid-column:1/-1}
+.grid .card{margin:0;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.grid h3{font-size:22px;margin-top:4px}
+.grid p{font-size:16px;flex:1}
+.steps{background:var(--peach)}
+.steps h2{font-size:28px;margin:14px 0 22px}
+.st{display:flex;gap:16px;margin-bottom:16px;align-items:flex-start}
+.st b.n{width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;flex:none;font-weight:800}
+.st strong{display:block;color:var(--navy)}
+.st p{color:#5E4A45;font-size:16px}
+.item{display:flex;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:4px}
+.item:last-child{padding-bottom:0}
+.item div{flex:1}
+.item h3{font-size:19px;letter-spacing:-.01em;margin:2px 0}
+.item p{font-size:15.5px}
+.arr{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--navy);font-weight:700;flex:none}
+.svc{background:var(--teal);position:relative;overflow:hidden}
+.svc h2{font-size:30px;max-width:420px;margin:14px 0 10px}
+.svc p{color:#0B2A5B;max-width:440px;margin-bottom:24px}
+.svc img{position:absolute;right:-50px;bottom:-50px;width:230px;height:230px;opacity:.13}
+.svc .tag{background:#fff;color:var(--navy)}
+.svc>*:not(img){position:relative}
+.cta{background:var(--navy);text-align:center;padding:44px 40px}
+.cta h2{color:#fff;font-size:30px;margin-bottom:10px}
+.cta p{color:#C9D6EC;margin:0 auto 26px;max-width:440px}
+.quick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.quick .w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.foot{text-align:center;padding:26px 30px 0;font-size:14px;color:var(--mute)}
+.foot img{width:34px;height:34px;margin-bottom:10px}
+.foot nav a{text-decoration:underline}
+.foot nav{display:flex;gap:20px;justify-content:center;font-weight:600;color:var(--navy);margin:10px 0 14px;flex-wrap:wrap}
+.foot small{display:block;font-size:14px;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:26px 22px}.feat{padding:10px}.feat .in{padding:20px 12px 14px}.hero .txt{padding:30px 24px}.hero h1{font-size:34px}.head{flex-direction:column;align-items:flex-start;padding:20px 22px}.hero .ph{height:230px}.arr{display:none}.intro{flex-direction:column}}
+</style></head><body>
+<div class="wrap">
+<div class="pre"><span>Editie 424 · december 2026</span><a href="../dist/nwkr/424_gtr/index.html">Bekijk de huidige opmaak</a></div>
+<header class="head"><img src="logo/logo-kleur.svg" alt="Financieel Alert">
+<div class="partner"><img src="../assets/logo-voorbeeld-advieskantoor.png" alt="" style="height:34px"><div>Aangeboden door<b>Voorbeeld Financieel Advies</b></div></div></header>
+
+<section class="hero"><div class="txt"><span class="tag alert">December 2026</span>
+<h1>Pensioen, erfenis en zorg: <span>zet het goed op een rij</span></h1>
+<p>Het jaar loopt ten einde, een mooi moment om vooruit te kijken. Weet jij bijvoorbeeld hoeveel je werkgever elke maand voor je pensioen inlegt? Bijna driekwart van de werknemers weet het niet. Bouw je via je werkgever geen pensioen op? Dan regel je met een lijfrente zelf extra inkomen voor later, met belastingvoordeel.</p></div></section>
+
+<section class="card"><p style="margin-bottom:12px">Wie aan later denkt, denkt ook aan zijn partner. Wanneer je aan jouw partner een erfenis nalaat, maakt het veel uit of je getrouwd bent of samenwoont. Omdat het om hoge bedragen kan gaan, is ook de belasting die je wel of niet moet betalen aanzienlijk.</p><p style="margin-bottom:12px">Tot slot: nog voor het eind van het jaar vraagt je zorgverzekering aandacht. De premies stijgen in 2027, en je kunt nog tot en met 31 december overstappen.</p><p style="margin-bottom:12px">Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met ons op voor een vrijblijvend gesprek. Dan kijken we samen wat je nu al kunt regelen.</p>
+<div class="toc"><a href="#hoofd">Pensioen</a><a href="#meer">Erfbelasting</a><a href="#meer">Zorgverzekering</a><a href="#meer">Lijfrente</a></div></section>
+
+<article class="card feat" id="hoofd"><img src="../edities/424_gtr/foto's/img1.jpg" alt=""><div class="in">
+<div class="row"><span class="tag peach">Pensioen</span><span class="meta">Uitgelicht</span></div>
+<h2>Weet jij wat je straks aan pensioen krijgt?</h2>
+<p>Bijna driekwart van de werknemers weet niet hoeveel zijn of haar werkgever elke maand aan pensioen inlegt. Dat blijkt uit de Pensioenmonitor 2026 van Wijzer in geldzaken.</p>
+<p style="margin:0 0 22px"></p>
+<a class="btn" href="https://jeroen-o.github.io/financieel-alert/site/nieuws.html#weet-jij-wat-je-straks-aan-pensioen-krijgt">Lees het hele verhaal <span aria-hidden="true">→</span></a></div></article>
+
+<div class="sec" id="meer"><h2>Ook interessant</h2><a class="more" href="../site/nieuws.html">Alle artikelen</a></div>
+<div class="grid">
+<article class="card"><div class="ico sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><span class="tag sky">Erven en schenken</span><h3>Ben jij voor de erfbelasting de partner van je partner?</h3><p>Getrouwd, samenwonend of al jaren een vaste relatie? In het dagelijks leven maakt dat weinig uit. Voor de erfbelasting wel.</p><a class="more" href="https://www.financieel-alert.nl/?p=16649">Lees verder<span class="sr"> over: Ben jij voor de erfbelasting de partner van je partner?</span> <span aria-hidden="true">→</span></a></article>
+<article class="card"><div class="ico "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><span class="tag ">Zorgverzekering</span><h3>Je zorgverzekering voor 2027: kijk verder dan de premie</h3><p>De premies voor 2027 zijn bekend en liggen bij bijna alle verzekeraars hoger dan dit jaar. Ook het verplichte eigen risico gaat omhoog, van € 385 naar € 400.</p><a class="more" href="https://jeroen-o.github.io/financieel-alert/site/nieuws.html#je-zorgverzekering-voor-2027-kijk-verder-dan-de-premie">Lees verder<span class="sr"> over: Je zorgverzekering voor 2027: kijk verder dan de premie</span> <span aria-hidden="true">→</span></a></article>
+<article class="card breed"><div class="ico peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7"/><path d="M7.5 11h6M7.5 13.5h6"/></svg></div><span class="tag peach">Pensioen</span><h3>Geen pensioen via je werkgever? Bouw het zelf op</h3><p>Niet iedereen bouwt via een werkgever pensioen op. Ben je ondernemer of zzp’er, dan regel je dat zelf.</p><a class="more" href="https://jeroen-o.github.io/financieel-alert/site/nieuws.html#geen-pensioen-via-je-werkgever-bouw-het-zelf-op">Lees verder<span class="sr"> over: Geen pensioen via je werkgever? Bouw het zelf op</span> <span aria-hidden="true">→</span></a></article>
+</div>
+
+<section class="cta card"><h2>Meer weten over jouw persoonlijke situatie?</h2><p>Neem dan contact met ons op, zodat wij je een advies op maat kunnen geven.</p>
+<div class="quick"><a class="btn teal" href="mailto:info@voorbeeldadvies.nl">Neem contact met ons op</a><a class="btn w" href="tel:0331234567">Bel 033 - 123 45 67</a></div></section>
+
+<footer class="foot"><img src="logo/beeldmerk.svg" alt=""><div><b>Voorbeeld Financieel Advies</b> · Marktstraat 12, 3861 AB Nijkerk · AFM-nummer 12345678 · KvK 87654321</div>
+<nav aria-label="Voettekst"><a href="../edities.html">Archief</a><a href="https://www.financieel-alert.nl/afmelden">Afmelden</a></nav>
+<small>Wij hebben Financieel Alert met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit.</small></footer>
+</div></body></html>

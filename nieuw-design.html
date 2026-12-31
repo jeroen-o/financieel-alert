@@ -1,0 +1,251 @@
+<meta charset="utf-8">
+<title>Nieuw design</title>
+<meta name="claude:search" content="Ontwerpvoorstel voor een nieuwe huisstijl van Financieel Alert: nieuw logo, kleuren diepblauw, turquoise, petrol, koraal en zand, lettertype Figtree, met de nieuwsbrief en de zoekpagina in het nieuwe ontwerp, te bekijken op desktop en mobiel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://jeroen-o.github.io/financieel-alert/favicon.ico" sizes="any">
+<link rel="icon" href="https://jeroen-o.github.io/financieel-alert/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://jeroen-o.github.io/financieel-alert/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Financieel Alert">
+<meta property="og:title" content="Nieuw design — Financieel Alert">
+<meta property="og:description" content="Ontwerpvoorstel: nieuw logo, kleuren en de nieuwsbrief in een nieuwe opmaak.">
+<meta property="og:image" content="https://jeroen-o.github.io/financieel-alert/assets/og-financieel-alert.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Open+Sans:wght@300;400;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: brede kolom met secties; stalen en contrastmatrix als rasters met gelijke rijhoogtes */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #5b6677; --line: #d4d9e1;
+  --navy: #015fa7; --navy-diep: #01457b; --goud: #8fe3ec;
+  --ok: #1f7a4d; --waarschuwing: #9a5b00; --waarschuwing-bg: #fdf2dc; --fout: #a32b2b; --fout-bg: #fbe9e9;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+    --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+  --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+
+.kop { background: #015fa7; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1100px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+.blad { max-width: 1100px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+
+.paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.paneel > h2 { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0; padding: 12px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.paneel-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.paneel-body > p { margin: 0; max-width: 72ch; color: var(--ink-soft); }
+
+/* logo */
+.logovlak { background: #0a2c4d; padding: 20px; display: flex; justify-content: center; }
+.logovlak img { width: 100%; max-width: 700px; height: auto; }
+.bestanden { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; align-items: stretch; }
+.bestand { border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bestand a { font-family: var(--display); font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-all; }
+.bestand a:hover { text-decoration: underline; }
+.bestand span { font-size: 12px; color: var(--ink-soft); }
+
+/* favicon */
+.icoonrij { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; align-items: stretch; }
+.icoon { border: 1px solid var(--line); border-radius: 3px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.icoon img { display: block; image-rendering: auto; }
+.icoon span { font-size: 12px; color: var(--ink-soft); }
+
+/* kleuren */
+.stalen { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-items: stretch; }
+.staal { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+.staal .vlak { height: 78px; }
+.staal .tekst { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.staal strong { font-family: var(--display); font-size: 13.5px; }
+.staal code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink-soft); }
+.staal span { font-size: 12px; color: var(--ink-soft); }
+.staal button { margin-top: auto; align-self: flex-start; font-family: var(--display); font-size: 11.5px; font-weight: 600;
+  background: none; border: 1px solid var(--line); color: var(--ink-soft); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+
+/* verdeling */
+.verdeling { display: flex; height: 44px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.verdeling div { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+
+/* contrast */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+td.cijfer { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.proef { display: inline-block; padding: 3px 9px; border-radius: 3px; font-weight: 600; }
+.oordeel { font-weight: 700; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.oordeel.aaa { color: var(--ok); border: 1px solid var(--ok); }
+.oordeel.aa { color: var(--ok); border: 1px solid var(--ok); }
+.oordeel.groot { color: var(--waarschuwing); background: var(--waarschuwing-bg); }
+.oordeel.laag { color: var(--fout); background: var(--fout-bg); }
+.tabelwrap { overflow-x: auto; }
+
+.melding { font-size: 13.5px; padding: 10px 12px; border-radius: 3px; border-left: 3px solid var(--waarschuwing);
+  background: var(--waarschuwing-bg); color: var(--waarschuwing); }
+.status { font-size: 13px; color: var(--ok); min-height: 18px; }
+
+.type { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: stretch; }
+.typeblok { border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; }
+.typeblok .naam { font-family: var(--display); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.typeblok .proefkop { font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: #015fa7; margin: 0 0 4px; }
+.typeblok .prooflopend { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #333; margin: 0; }
+.typeblok p.uitleg { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+.nd-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.nd-logo { border: 1px solid var(--line); border-radius: 6px; padding: 26px 20px; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: space-between; min-height: 170px; }
+.nd-logo img { max-width: 100%; height: 56px; width: auto; }
+.nd-logo span { font-size: 12.5px; color: var(--ink-soft); }
+.nd-logo a { color: inherit; }
+.nd-kleuren { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.nd-kleur { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.nd-kleur i { display: block; height: 84px; }
+.nd-kleur div { padding: 10px 12px; font-size: 13.5px; }
+.nd-kleur code { display: block; font-size: 12.5px; color: var(--ink-soft); }
+.nd-balk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.nd-balk button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.nd-balk a { font-size: 13.5px; margin-left: auto; }
+.nd-kader { background: #F6F4EF; border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; justify-content: center; }
+.nd-kader iframe { width: 100%; max-width: 100%; height: 860px; border: 0; background: #F6F4EF; border-radius: 4px; }
+.nd-kader[data-breedte="mobiel"] iframe { width: 390px; }
+.nd-tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.nd-tabel th, .nd-tabel td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.nd-tabel td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>FINANCIEEL ALERT — nieuw design</h1>
+    <p>Ontwerpvoorstel: nieuw logo, nieuwe kleuren en een nieuwe opmaak van nieuwsbrief en zoekpagina</p>
+    <nav>
+      <a href="site/">Home</a>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="bibliotheek.html">Bibliotheek / importeren</a>
+      <a href="edities.html">Voorbeelden</a>
+      <a href="huisstijl.html">Huisstijl</a>
+      <a href="marketing.html">Marketing</a>
+      <a href="nieuw-design.html" aria-current="page">Nieuw design</a>
+    </nav>
+  </div>
+</header>
+
+<div class="blad">
+
+  <div class="paneel">
+    <h2>Waar dit over gaat</h2>
+    <div class="paneel-body">
+      <p>Dit is een ontwerpvoorstel voor een nieuwe huisstijl van Financieel Alert: een nieuw logo, vijf kleuren, het lettertype Figtree en een nieuwe opmaak van de nieuwsbrief en de zoekpagina. Het voorstel staat hier apart. De generator, de edities en de publieke site gebruiken nog de huidige stijl van de pagina <a href="huisstijl.html">Huisstijl</a>.</p>
+      <p>De opmaak van de nieuwsbrief is een webweergave. Voor verzending per e-mail is nog een versie met tabellen en PNG-logo's nodig, omdat veel mailprogramma's geen SVG tonen.</p>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Logo</h2>
+    <div class="paneel-body">
+      <div class="nd-logos"><div class="nd-logo" style="background:#fff"><img src="nieuw-design/logo/logo-met-slogan.svg" alt="Logo met slogan"><span style="color:inherit">Logo met slogan · <a href="nieuw-design/logo/logo-met-slogan.svg" download>SVG</a> · <a href="nieuw-design/logo/logo-met-slogan.png" download>PNG</a></span></div><div class="nd-logo" style="background:#fff"><img src="nieuw-design/logo/logo-kleur.svg" alt="Logo in kleur"><span style="color:inherit">Logo in kleur · <a href="nieuw-design/logo/logo-kleur.svg" download>SVG</a> · <a href="nieuw-design/logo/logo-kleur.png" download>PNG</a></span></div><div class="nd-logo" style="background:#0B2A5B"><img src="nieuw-design/logo/logo-op-donker.svg" alt="Logo op donker"><span style="color:#fff">Logo op donker · <a href="nieuw-design/logo/logo-op-donker.svg" download>SVG</a> · <a href="nieuw-design/logo/logo-op-donker.png" download>PNG</a></span></div><div class="nd-logo" style="background:#DDF6F2"><img src="nieuw-design/logo/logo-eenkleurig-navy.svg" alt="Eenkleurig, donkerblauw"><span style="color:inherit">Eenkleurig, donkerblauw · <a href="nieuw-design/logo/logo-eenkleurig-navy.svg" download>SVG</a> · <a href="nieuw-design/logo/logo-eenkleurig-navy.png" download>PNG</a></span></div><div class="nd-logo" style="background:#0A7F78"><img src="nieuw-design/logo/logo-eenkleurig-wit.svg" alt="Eenkleurig, wit"><span style="color:#fff">Eenkleurig, wit · <a href="nieuw-design/logo/logo-eenkleurig-wit.svg" download>SVG</a> · <a href="nieuw-design/logo/logo-eenkleurig-wit.png" download>PNG</a></span></div><div class="nd-logo" style="background:#fff"><img src="nieuw-design/logo/beeldmerk.svg" alt="Beeldmerk"><span style="color:inherit">Beeldmerk · <a href="nieuw-design/logo/beeldmerk.svg" download>SVG</a> · <a href="nieuw-design/logo/beeldmerk.png" download>PNG</a></span></div><div class="nd-logo" style="background:#0B2A5B"><img src="nieuw-design/logo/beeldmerk-op-donker.svg" alt="Beeldmerk op donker"><span style="color:#fff">Beeldmerk op donker · <a href="nieuw-design/logo/beeldmerk-op-donker.svg" download>SVG</a> · <a href="nieuw-design/logo/beeldmerk-op-donker.png" download>PNG</a></span></div></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Kleuren en letter</h2>
+    <div class="paneel-body">
+      <div class="nd-kleuren"><div class="nd-kleur"><i style="background:#0B2A5B"></i><div><strong>Diepblauw</strong><code>#0B2A5B</code></div></div><div class="nd-kleur"><i style="background:#12407F"></i><div><strong>Blauw</strong><code>#12407F</code></div></div><div class="nd-kleur"><i style="background:#2ED3C6"></i><div><strong>Turquoise</strong><code>#2ED3C6</code></div></div><div class="nd-kleur"><i style="background:#0A7F78"></i><div><strong>Petrol</strong><code>#0A7F78</code></div></div><div class="nd-kleur"><i style="background:#FF7A59"></i><div><strong>Koraal</strong><code>#FF7A59</code></div></div><div class="nd-kleur"><i style="background:#F6F4EF"></i><div><strong>Zand</strong><code>#F6F4EF</code></div></div></div>
+      <p style="margin-top:14px">Lettertype: <strong>Figtree</strong> (Google Fonts), koppen in 800, lopende tekst in 400. Hoeken zijn rond, met één kleinere hoek linksonder, als in het beeldmerk.</p>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Nieuwsbrief</h2>
+    <div class="paneel-body">
+      <p>Editie 424 is gevuld met de echte teksten en foto's. Het volledige ontwerp laat ook de onderdelen zien die editie 424 niet heeft: het stappenblok, kort nieuws en het blok van het kantoor. De teksten, namen en data daarin zijn voorbeelden.</p>
+      <div class="nd-balk"><button type="button" class="licht" data-doel="nd-brief" data-src="nieuw-design/editie-424.html" aria-pressed="true">Editie 424 in het nieuwe ontwerp</button><button type="button" class="licht" data-doel="nd-brief" data-src="nieuw-design/nieuwsbrief.html" aria-pressed="false">Volledig ontwerp met voorbeeldteksten</button>
+        <button type="button" class="licht" data-breedte="nd-brief" aria-pressed="false">Mobiel (390 px)</button>
+        <a id="nd-brief-los" href="nieuw-design/editie-424.html" target="_blank" rel="noopener">Open in een nieuw tabblad</a>
+      </div>
+      <div class="nd-kader" id="nd-brief-kader"><iframe id="nd-brief" src="nieuw-design/editie-424.html" title="Nieuwsbrief" loading="lazy"></iframe></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Zoek- en archiefpagina</h2>
+    <div class="paneel-body">
+      <p>De zoekfunctie werkt, op een handvol voorbeeldartikelen. De artikelen en data zijn voorbeelden, geen echte berichten.</p>
+      <div class="nd-balk"><button type="button" class="licht" data-doel="nd-zoek" data-src="nieuw-design/zoeken.html" aria-pressed="true">Zoekpagina</button>
+        <button type="button" class="licht" data-breedte="nd-zoek" aria-pressed="false">Mobiel (390 px)</button>
+        <a id="nd-zoek-los" href="nieuw-design/zoeken.html" target="_blank" rel="noopener">Open in een nieuw tabblad</a>
+      </div>
+      <div class="nd-kader" id="nd-zoek-kader"><iframe id="nd-zoek" src="nieuw-design/zoeken.html" title="Zoek- en archiefpagina" loading="lazy"></iframe></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Op mobiel</h2>
+    <div class="paneel-body">
+      <p>Ontwerpbeelden van de zoekpagina en de nieuwsbrief op een telefoon. Het vaste menu onderin en het uitklapmenu zijn getekend, nog niet gebouwd.</p>
+      <img src="nieuw-design/voorbeelden/zoeken-mobiel.webp" alt="Vier telefoonschermen van de zoekpagina: zoeken, resultaten, service en aanmelden, en het menu" width="2000" height="1348" loading="lazy" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin-bottom:12px">
+      <img src="nieuw-design/voorbeelden/nieuwsbrief-mobiel.webp" alt="Vier telefoonschermen van de nieuwsbrief: opening, hoofdartikel, stappenplan met kort nieuws, en contact" width="2000" height="1348" loading="lazy" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--line)">
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Toegankelijkheid</h2>
+    <div class="paneel-body">
+      <p>Het doel is <strong>WCAG 2.2 niveau AA</strong>. De punten hieronder komen uit een eerste doorlichting van het ontwerp en zijn in de bestanden op deze pagina verwerkt, tenzij anders vermeld. Dit is geen formele audit: een toets met toetsenbord, schermlezer (NVDA of VoiceOver), 200% zoom en een paar echte lezers hoort er nog bij.</p>
+      <table class="nd-tabel"><thead><tr><th scope="col">Punt in het ontwerp</th><th scope="col">Oplossing</th><th scope="col">Stand</th></tr></thead><tbody><tr><td>Link “Alle artikelen” haalt 4,4:1 op zand</td><td>Tekstlinks in <code>#08706A</code> (5,4:1 op zand)</td><td>verwerkt</td></tr><tr><td>Zoekveld zonder focusrand, geen eigen focusstijl</td><td>Zichtbare focusring op elk bedieningselement, ook op donkere vlakken</td><td>verwerkt</td></tr><tr><td>Actief menu-item alleen in kleur</td><td>Onderstreept en <code>aria-current="page"</code></td><td>verwerkt</td></tr><tr><td>Filterknoppen melden hun stand niet en verliezen de focus</td><td><code>aria-pressed</code>, en de focus blijft op de gekozen knop</td><td>verwerkt</td></tr><tr><td>Aantal resultaten verandert stil</td><td>Teller in een <code>role="status"</code>-gebied</td><td>verwerkt</td></tr><tr><td>Aanmeldveld met alleen een placeholder, “Aanmelden” is een link</td><td>Formulier met zichtbaar label, verzendknop en <code>autocomplete="email"</code></td><td>verwerkt</td></tr><tr><td>Rand van het sorteermenu is 1,3:1</td><td>Rand in <code>#768196</code></td><td>verwerkt</td></tr><tr><td>Vaste kop en tabbalk kunnen de focus afdekken</td><td><code>scroll-padding</code> boven en onder</td><td>verwerkt</td></tr><tr><td>Koppen slaan een niveau over</td><td>Niveaus op volgorde in nieuwsbrief en zoekpagina</td><td>verwerkt</td></tr><tr><td>Herhaalde “Lees verder” en pijlen die worden voorgelezen</td><td>Artikeltitel erbij voor schermlezers, pijlen verborgen</td><td>verwerkt</td></tr><tr><td>Zijwaarts scrollende filterknoppen</td><td>Filters en menu lopen door op een tweede regel</td><td>verwerkt</td></tr><tr><td>Kleine letters van 12 tot 13 px</td><td>Minimaal 14 px</td><td>verwerkt; omzetten naar <code>rem</code> staat nog open</td></tr><tr><td>Mobiele begroeting met <code>display: contents</code></td><td>Veiliger opmaak</td><td>niet van toepassing: komt in deze bestanden niet voor</td></tr><tr><td>Vast menu onderin op mobiel (zie de schermbeelden)</td><td>Nog te bouwen; de schermbeelden zijn een ontwerp</td><td>open</td></tr></tbody></table>
+      <p style="margin-top:14px"><strong>Voor de e-mailversie</strong> (nog te maken): opmaaktabellen met <code>role="presentation"</code>, echte koppen, tekst als tekst en niet in een afbeelding, een logische leesvolgorde als kolommen stapelen, een platte-tekstversie en een controle in donkere modus.</p>
+      <p><strong>Compliance, niet getoetst:</strong> sinds 28 juni 2025 geldt de Europese toegankelijkheidswet, in Nederland voor financiële diensten onder toezicht van de AFM. Of een kantoor eronder valt, hangt af van de dienst en van de omvang (micro-ondernemingen zijn uitgezonderd). Een losse nieuwsbrief valt er mogelijk buiten; pagina's die naar het afsluiten van een overeenkomst leiden mogelijk wel. Laat dit per kantoor juridisch beoordelen.</p>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Contrast</h2>
+    <div class="paneel-body">
+      <p>Berekend volgens WCAG 2.2: gewone tekst vraagt minstens 4,5:1, grote tekst 3:1. Dit is een berekening per kleurpaar, geen formele toets van de pagina's.</p>
+      <table class="nd-tabel"><thead><tr><th scope="col">Combinatie</th><th scope="col">Gebruik</th><th scope="col">Contrast</th><th scope="col">Oordeel</th></tr></thead><tbody><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FFFFFF;color:#0B2A5B;border:1px solid var(--line);font-weight:700">Aa</span> Diepblauw op wit</td><td>koppen, knoppen</td><td class="num">14,0:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#0B2A5B;color:#FFFFFF;border:1px solid var(--line);font-weight:700">Aa</span> Wit op diepblauw</td><td>hero, contactblok</td><td class="num">14,0:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#0B2A5B;color:#2ED3C6;border:1px solid var(--line);font-weight:700">Aa</span> Turquoise op diepblauw</td><td>accent in het woordmerk en de kop</td><td class="num">7,5:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#2ED3C6;color:#0B2A5B;border:1px solid var(--line);font-weight:700">Aa</span> Diepblauw op turquoise</td><td>knop, serviceblok</td><td class="num">7,5:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FFFFFF;color:#0A7F78;border:1px solid var(--line);font-weight:700">Aa</span> Petrol op wit</td><td>“alert” in het logo, tekstlinks</td><td class="num">4,9:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FFFFFF;color:#2ED3C6;border:1px solid var(--line);font-weight:700">Aa</span> Turquoise op wit</td><td>alleen als vlak, niet als tekst</td><td class="num">1,9:1</td><td>voldoet niet als tekst</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FF7A59;color:#0B2A5B;border:1px solid var(--line);font-weight:700">Aa</span> Diepblauw op koraal</td><td>label “Nieuw”, stapnummers</td><td class="num">5,5:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#F6F4EF;color:#55627A;border:1px solid var(--line);font-weight:700">Aa</span> Grijsblauw op zand</td><td>bijschriften, voettekst</td><td class="num">5,6:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FFFFFF;color:#55627A;border:1px solid var(--line);font-weight:700">Aa</span> Grijsblauw op wit</td><td>lopende tekst</td><td class="num">6,2:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#DDF6F2;color:#07655F;border:1px solid var(--line);font-weight:700">Aa</span> Donkerpetrol op mint</td><td>onderwerplabel</td><td class="num">6,1:1</td><td>voldoet (AA)</td></tr><tr><td><span style="display:inline-block;padding:2px 10px;border-radius:99px;background:#FFE9E1;color:#A63A1E;border:1px solid var(--line);font-weight:700">Aa</span> Roodbruin op perzik</td><td>onderwerplabel</td><td class="num">5,5:1</td><td>voldoet (AA)</td></tr></tbody></table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  document.querySelectorAll("button[data-src]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-doel");
+      document.querySelectorAll('button[data-doel="' + id + '"]').forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.getElementById(id).src = b.getAttribute("data-src");
+      document.getElementById(id + "-los").href = b.getAttribute("data-src");
+    });
+  });
+  document.querySelectorAll("button[data-breedte]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var aan = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", aan ? "true" : "false");
+      document.getElementById(b.getAttribute("data-breedte") + "-kader").setAttribute("data-breedte", aan ? "mobiel" : "breed");
+    });
+  });
+}());
+</script>

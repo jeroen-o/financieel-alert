@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financieel Alert – Nieuwsbrief januari 2027</title>
+<link rel="icon" href="logo/beeldmerk.svg"><link rel="stylesheet" href="stijl.css">
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 48px}
+.pre{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding:0 8px 14px}
+.pre a{text-decoration:underline}
+.head{background:#fff;border-radius:28px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.head img{height:40px;width:auto;display:block}
+.partner{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);line-height:1.3}
+.partner b{display:block;color:var(--navy);font-size:15px}
+.slot{width:42px;height:42px;border:2px dashed #B8C2D3;border-radius:12px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#7B879C;text-align:center;line-height:1}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;border-radius:28px 28px 28px 8px;margin-bottom:14px}
+.hero:after{content:"";position:absolute;right:-120px;top:-150px;width:380px;height:380px;background:var(--blue);transform:rotate(45deg);border-radius:80px}
+.hero .txt{position:relative;z-index:1;padding:40px 40px 34px}
+.hero h1{color:#fff;font-size:44px;margin:18px 0 14px;max-width:520px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:#C9D6EC;font-size:18px;max-width:500px}
+.hero .ph{position:relative;z-index:1;margin:0 14px 14px;height:330px;border-radius:20px 20px 20px 4px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.chip{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:99px;padding:9px 16px 9px 10px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;color:var(--navy)}
+.chip i{width:28px;height:28px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teald)}
+.chip svg,.quick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border-radius:28px;padding:34px 40px;margin-bottom:14px}
+.intro{display:flex;gap:20px;align-items:flex-start}
+.av{width:60px;height:60px;border-radius:50% 50% 50% 12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none}
+.av svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.intro h2{font-size:21px;margin-bottom:6px;letter-spacing:-.01em}
+.intro .sig{margin-top:10px;font-weight:700;color:var(--navy);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.toc a{border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:600;color:var(--navy)}
+.feat{padding:14px}
+.feat img{width:100%;height:290px;object-fit:cover;border-radius:20px;display:block}
+.feat .in{padding:24px 26px 20px}
+.row{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.feat h2{font-size:31px;margin-bottom:12px}
+.mean{background:var(--mint);border-radius:20px 20px 20px 6px;padding:20px 24px;margin:22px 0 24px}
+.mean h3{color:#07655F;font-size:16px;margin-bottom:8px;letter-spacing:0}
+.mean li{list-style:none;display:flex;gap:10px;margin:6px 0;color:var(--ink);font-size:16.5px}
+.mean svg{width:20px;height:20px;flex:none;margin-top:3px;fill:none;stroke:var(--teald);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:26px 8px 16px}
+.sec h2{font-size:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid .card{margin:0;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.grid h3{font-size:22px;margin-top:4px}
+.grid p{font-size:16px;flex:1}
+.steps{background:var(--peach)}
+.steps h2{font-size:28px;margin:14px 0 22px}
+.st{display:flex;gap:16px;margin-bottom:16px;align-items:flex-start}
+.st b.n{width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;flex:none;font-weight:800}
+.st strong{display:block;color:var(--navy)}
+.st p{color:#5E4A45;font-size:16px}
+.item{display:flex;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:4px}
+.item:last-child{padding-bottom:0}
+.item div{flex:1}
+.item h3{font-size:19px;letter-spacing:-.01em;margin:2px 0}
+.item p{font-size:15.5px}
+.arr{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--navy);font-weight:700;flex:none}
+.svc{background:var(--teal);position:relative;overflow:hidden}
+.svc h2{font-size:30px;max-width:420px;margin:14px 0 10px}
+.svc p{color:#0B2A5B;max-width:440px;margin-bottom:24px}
+.svc img{position:absolute;right:-50px;bottom:-50px;width:230px;height:230px;opacity:.13}
+.svc .tag{background:#fff;color:var(--navy)}
+.svc>*:not(img){position:relative}
+.cta{background:var(--navy);text-align:center;padding:44px 40px}
+.cta h2{color:#fff;font-size:30px;margin-bottom:10px}
+.cta p{color:#C9D6EC;margin:0 auto 26px;max-width:440px}
+.quick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.quick .w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.foot{text-align:center;padding:26px 30px 0;font-size:14px;color:var(--mute)}
+.foot img{width:34px;height:34px;margin-bottom:10px}
+.foot nav a{text-decoration:underline}
+.foot nav{display:flex;gap:20px;justify-content:center;font-weight:600;color:var(--navy);margin:10px 0 14px;flex-wrap:wrap}
+.foot small{display:block;font-size:14px;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:26px 22px}.feat{padding:10px}.feat .in{padding:20px 12px 14px}.hero .txt{padding:30px 24px}.hero h1{font-size:34px}.head{flex-direction:column;align-items:flex-start;padding:20px 22px}.hero .ph{height:230px}.arr{display:none}.intro{flex-direction:column}}
+</style></head><body>
+<div class="wrap">
+<div class="pre"><span>Editie januari 2027</span><a href="#">Bekijk in je browser</a></div>
+<header class="head"><img src="logo/logo-kleur.svg" alt="Financieel Alert">
+<div class="partner"><div class="slot">JOUW<br>LOGO</div><div>Aangeboden door<b>Naam Advieskantoor</b></div></div></header>
+
+<section class="hero"><div class="txt"><span class="tag alert">Nieuw dit jaar</span>
+<h1>Een frisse start voor <span>je geldzaken</span></h1>
+<p>Wat verandert er in 2027 en wat kun je zelf regelen? Wij zetten het belangrijkste voor je op een rij.</p></div>
+<div class="ph"><img src="img/stel.jpg" alt="Stel bespreekt samen de financiën"><div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>5 minuten leestijd</div></div></section>
+
+<section class="card"><div class="intro"><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><h2>Hoi Sanne,</h2>
+<p>Een nieuw jaar is een mooi moment om even stil te staan bij je hypotheek, verzekeringen en spaargeld. Ik heb de belangrijkste punten voor je op een rij gezet.</p>
+<div class="sig">Mark de Vries, je adviseur</div></div></div>
+<div class="toc"><a href="#zon">Zonnepanelen</a><a href="#meer">Hypotheek</a><a href="#schade">Schade melden</a><a href="#kort">Kort nieuws</a></div></section>
+
+<article class="card feat" id="zon"><img src="img/woning.jpg" alt="Woning met zonnepanelen"><div class="in">
+<div class="row"><span class="tag">Wonen</span><span class="meta">3 min lezen</span></div>
+<h2>Salderen is gestopt. Wat nu met je zonnepanelen?</h2>
+<p>Sinds 1 januari 2027 streep je teruggeleverde stroom niet meer weg tegen wat je verbruikt. Voor stroom die je aan het net levert, krijg je een vergoeding van je energieleverancier.</p>
+<div class="mean"><h3>Wat betekent dit voor jou?</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gebruik stroom zoveel mogelijk als de zon schijnt.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vergelijk de vergoeding en terugleverkosten in je contract.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Controleer of je zonnepanelen goed verzekerd zijn.</li></ul></div>
+<a class="btn" href="#">Lees het hele verhaal <span aria-hidden="true">→</span></a></div></article>
+
+<div class="sec" id="meer"><h2>Ook interessant</h2><a class="more" href="#">Alle artikelen</a></div>
+<div class="grid">
+<article class="card"><div class="ico sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><span class="tag sky">Hypotheek</span><h3>Loopt je rentevaste periode af?</h3><p>Kijk op tijd wat je mogelijkheden zijn. Dan kom je niet voor verrassingen te staan.</p><a class="more" href="#">Lees verder<span class="sr"> over: Loopt je rentevaste periode af?</span> <span aria-hidden="true">→</span></a></article>
+<article class="card"><div class="ico peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7"/><path d="M7.5 11h6M7.5 13.5h6"/></svg></div><span class="tag peach">Pensioen</span><h3>Weet jij wat je later krijgt?</h3><p>Met één blik op je pensioenoverzicht zie je of je op koers ligt voor later.</p><a class="more" href="#">Lees verder<span class="sr"> over: Weet jij wat je later krijgt?</span> <span aria-hidden="true">→</span></a></article>
+</div>
+
+<section class="card steps" id="schade"><span class="tag" style="background:#fff;color:var(--peachd)">Handig om te weten</span>
+<h2>Schade? Zo regel je het in 3 stappen</h2>
+<div class="st"><b class="n">1</b><div><strong>Voorkom erger</strong><p>Zorg eerst dat iedereen veilig is en beperk verdere schade.</p></div></div>
+<div class="st"><b class="n">2</b><div><strong>Leg alles vast</strong><p>Maak foto’s en bewaar bonnetjes en beschadigde spullen.</p></div></div>
+<div class="st" style="margin:0"><b class="n">3</b><div><strong>Meld het snel</strong><p>Laat het ons weten, dan helpen we je met de afhandeling.</p></div></div></section>
+
+<div class="sec" id="kort"><h2>Kort nieuws</h2></div>
+<section class="card">
+<a class="item" href="#"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><span class="meta">Verzekeren</span><h3>Is je inboedel nog genoeg waard?</h3><p>Na een verbouwing of grote aankoop loont een check.</p></div><span class="arr" aria-hidden="true">→</span></a>
+<a class="item" href="#"><span class="ico sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><div><span class="meta">Regelen voor later</span><h3>Wie beslist als jij dat even niet kunt?</h3><p>Met een levenstestament leg je dat bij de notaris vast.</p></div><span class="arr" aria-hidden="true">→</span></a>
+<a class="item" href="#"><span class="ico peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span><div><span class="meta">Samenwonen</span><h3>Net samen een huis gekocht?</h3><p>Check of jullie verzekeringen op elkaar aansluiten.</p></div><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<section class="card svc bubble"><img src="logo/beeldmerk.svg" alt=""><span class="tag">Van ons kantoor</span>
+<h2>Tijd voor je jaarlijkse financiële check</h2><p>We lopen samen je hypotheek, verzekeringen en plannen door. Zo weet je zeker dat alles nog bij je past.</p>
+<a class="btn" href="#">Plan je check <span aria-hidden="true">→</span></a></section>
+
+<section class="cta card"><h2>Even sparren met je adviseur?</h2><p>Grote of kleine vraag, we denken graag met je mee.</p>
+<div class="quick"><a class="btn teal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Plan een gesprek</a><a class="btn w" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Bel ons</a><a class="btn w" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Stuur bericht</a></div></section>
+
+<footer class="foot"><img src="logo/beeldmerk.svg" alt=""><div><b>Naam Advieskantoor</b> · Straatnaam 1, 1234 AB Plaats · AFM-nummer 00000000</div>
+<nav aria-label="Voettekst"><a href="#">Archief</a><a href="#">Voorkeuren</a><a href="#">Afmelden</a></nav>
+<small>Deze nieuwsbrief bevat algemene informatie en is geen persoonlijk advies. We stellen de inhoud zorgvuldig samen, maar fouten zijn niet uit te sluiten. Je kunt er geen rechten aan ontlenen.</small></footer>
+</div></body></html>

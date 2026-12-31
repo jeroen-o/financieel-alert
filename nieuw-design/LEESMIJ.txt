@@ -1,0 +1,14 @@
+FINANCIEEL ALERT – ontwerpvoorstel
+
+logo/          Logo's als SVG (tekst omgezet naar contouren) en PNG met transparante achtergrond
+nieuwsbrief.html   Opmaak van de nieuwsbrief (webweergave)
+zoeken.html        Opmaak van de zoek- en archiefpagina, met werkende zoekfunctie
+stijl.css          Kleuren en vaste onderdelen
+img/               Voorbeeldfoto's
+voorbeelden/       Afbeeldingen van het ontwerp
+
+Kleuren: #0B2A5B diepblauw, #12407F blauw, #2ED3C6 turquoise, #0A7F78 petrol, #FF7A59 koraal, #F6F4EF zand
+Lettertype: Figtree (Google Fonts)
+
+Let op: teksten, namen en data zijn voorbeelden. nieuwsbrief.html is een ontwerp voor de browser.
+Voor verzending per e-mail is een versie met tabellen en PNG-logo's nodig, omdat veel mailprogramma's geen SVG tonen.
