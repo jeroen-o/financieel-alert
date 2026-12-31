@@ -1,0 +1,30 @@
+[
+ {
+  "editie": 424,
+  "code": "gtr",
+  "datum": "2026-12-08",
+  "herbouwd": true,
+  "artikelen": [
+   {
+    "kop": "Weet jij wat je straks aan pensioen krijgt?",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#weet-jij-wat-je-straks-aan-pensioen-krijgt",
+    "categorie": "Pensioen"
+   },
+   {
+    "kop": "Ben jij voor de erfbelasting de partner van je partner?",
+    "link": "https://www.financieel-alert.nl/?p=16649",
+    "categorie": "Erven en schenken"
+   },
+   {
+    "kop": "Je zorgverzekering voor 2027: kijk verder dan de premie",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#je-zorgverzekering-voor-2027-kijk-verder-dan-de-premie",
+    "categorie": "Zorgverzekering"
+   },
+   {
+    "kop": "Geen pensioen via je werkgever? Bouw het zelf op",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#geen-pensioen-via-je-werkgever-bouw-het-zelf-op",
+    "categorie": "Pensioen"
+   }
+  ]
+ }
+]

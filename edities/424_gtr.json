@@ -1,0 +1,73 @@
+{
+  "editie": 424,
+  "code": "gtr",
+  "titel": "Financieel nieuws: pensioen, erfenis en zorg: zet het goed op een rij",
+  "header_src": "https://jeroen-o.github.io/financieel-alert/assets/banner-financieel-alert.png",
+  "kantoor": {
+    "naam": "Voorbeeld Financieel Advies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/financieel-alert/assets/logo-voorbeeld-advieskantoor.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Pensioen, erfenis en zorg: zet het goed op een rij",
+    "alineas": [
+      "Het jaar loopt ten einde, een mooi moment om vooruit te kijken. Weet jij bijvoorbeeld hoeveel je werkgever elke maand voor je pensioen inlegt? Bijna driekwart van de werknemers weet het niet. Bouw je via je werkgever geen pensioen op? Dan regel je met een lijfrente zelf extra inkomen voor later, met belastingvoordeel.",
+      "Wie aan later denkt, denkt ook aan zijn partner. Wanneer je aan jouw partner een erfenis nalaat, maakt het veel uit of je getrouwd bent of samenwoont. Omdat het om hoge bedragen kan gaan, is ook de belasting die je wel of niet moet betalen aanzienlijk.",
+      "Tot slot: nog voor het eind van het jaar vraagt je zorgverzekering aandacht. De premies stijgen in 2027, en je kunt nog tot en met 31 december overstappen.",
+      "Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met ons op voor een vrijblijvend gesprek. Dan kijken we samen wat je nu al kunt regelen."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Weet jij wat je straks aan pensioen krijgt?",
+    "categorie": "Pensioen",
+    "tekst": "Bijna driekwart van de werknemers weet niet hoeveel zijn of haar werkgever elke maand aan pensioen inlegt. Dat blijkt uit de Pensioenmonitor 2026 van Wijzer in geldzaken.",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#weet-jij-wat-je-straks-aan-pensioen-krijgt",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Ben jij voor de erfbelasting de partner van je partner?",
+      "categorie": "Erven en schenken",
+      "tekst": "Getrouwd, samenwonend of al jaren een vaste relatie? In het dagelijks leven maakt dat weinig uit. Voor de erfbelasting wel.",
+      "link": "https://www.financieel-alert.nl/?p=16649",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Je zorgverzekering voor 2027: kijk verder dan de premie",
+      "categorie": "Zorgverzekering",
+      "tekst": "De premies voor 2027 zijn bekend en liggen bij bijna alle verzekeraars hoger dan dit jaar. Ook het verplichte eigen risico gaat omhoog, van € 385 naar € 400.",
+      "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#je-zorgverzekering-voor-2027-kijk-verder-dan-de-premie",
+      "afbeelding": "foto's/img4.jpg"
+    },
+    {
+      "kop": "Geen pensioen via je werkgever? Bouw het zelf op",
+      "categorie": "Pensioen",
+      "tekst": "Niet iedereen bouwt via een werkgever pensioen op. Ben je ondernemer of zzp’er, dan regel je dat zelf.",
+      "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#geen-pensioen-via-je-werkgever-bouw-het-zelf-op",
+      "afbeelding": "foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over jouw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij je een advies op maat kunnen geven."
+  },
+  "afmeld_link": "https://www.financieel-alert.nl/afmelden",
+  "disclaimer": "Wij hebben Financieel Alert met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

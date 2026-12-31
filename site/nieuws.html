@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuws — Financieel Alert</title>
+<meta name="description" content="Financieel nieuws voor particulieren: pensioen, erven en schenken, zorg, schade en wonen. Begrijpelijk uitgelegd door je eigen adviseur.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Financieel Alert">
+<meta property="og:title" content="Nieuws — Financieel Alert">
+<meta property="og:description" content="Financieel nieuws voor particulieren, begrijpelijk uitgelegd.">
+<meta property="og:image" content="https://jeroen-o.github.io/financieel-alert/assets/og-financieel-alert.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* aanvullend: zoekbalk, uitgelicht artikel en artikelweergave */
+.filter { background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.filter .binnen { padding-block: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.filter input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; padding: 10px 13px;
+  border: 1px solid var(--lijn); border-radius: 2px; background: var(--vlak); color: var(--tekst); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1px solid var(--lijn);
+  background: var(--wit); color: var(--zacht); border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.uitgelicht { background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.uitgelicht .binnen { padding-block: 40px; display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (max-width: 820px) { .uitgelicht .binnen { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px; } }
+.uitgelicht h2 { font-size: clamp(25px, 3.6vw, 34px); line-height: 1.18; font-weight: 700;
+  color: var(--inkt); margin: 0 0 14px; }
+.uitgelicht p.lead { margin: 0 0 18px; color: #46525f; max-width: 54ch; }
+.uitgelicht img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.uitgelicht .meta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--goud); font-weight: 700; margin: 0 0 10px; }
+
+.raster { background: var(--vlak); }
+.raster .binnen { padding-block: 36px 44px; }
+.raster h2.sectie { font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--zacht); margin: 0 0 20px; font-weight: 700; }
+.leeg { background: var(--wit); border: 1px dashed var(--lijn); padding: 30px; text-align: center; color: var(--zacht); }
+
+.artikel { background: var(--wit); }
+.artikel .binnen { max-width: 760px; padding-block: 32px 48px; }
+.terug { background: none; border: 0; font: inherit; font-weight: 700; font-size: 14px; color: #1f6f99;
+  cursor: pointer; padding: 0; margin-bottom: 20px; }
+.terug:hover { text-decoration: underline; }
+.artikel img.hero { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 24px; }
+.artikel h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.18; font-weight: 700; color: var(--inkt); margin: 0 0 10px; }
+.artikel .meta { font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--zacht); margin: 0 0 22px; }
+.artikel .lead { font-size: 18.5px; line-height: 1.55; font-weight: 600; color: var(--inkt); margin: 0 0 24px; }
+.artikel h2 { font-size: 21px; font-weight: 700; color: var(--inkt); margin: 30px 0 10px; }
+.artikel p { margin: 0 0 16px; }
+.artikel ul { margin: 0 0 16px; padding-left: 22px; }
+.artikel li { margin-bottom: 7px; }
+.deelbalk { border-top: 1px solid var(--lijn); margin-top: 30px; padding-top: 18px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; color: var(--zacht); }
+.deelbalk a { font-weight: 700; }
+
+/* insluitmodus: zonder sitekop, met de balk van het kantoor */
+body.embed .vlag, body.embed nav.hoofd, body.embed .voet { display: none; }
+body.embed .kantoorbalk { display: block; }
+.kantoorbalk { display: none; background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.kantoorbalk .binnen { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px;
+  align-items: center; justify-content: space-between; }
+.kantoorbalk img { max-height: 46px; width: auto; }
+.kantoorbalk .naam { font-weight: 700; color: var(--inkt); font-size: 18px; }
+.kantoorbalk .contact { font-size: 13.5px; color: var(--zacht); text-align: right; }
+.kantoorbalk .contact a { font-weight: 600; }
+body.embed .voetje { display: block; }
+.voetje { display: none; background: var(--vlak); border-top: 1px solid var(--lijn); }
+.voetje .binnen { padding-block: 16px 20px; font-size: 12.5px; color: var(--zacht); }
+</style>
+</head>
+<body>
+
+<header class="vlag">
+  <div class="binnen"><a class="merk" href="./">Financieel<span> alert!</span></a></div>
+  <div class="claim"><div class="binnen">Blijf op de hoogte van ontwikkelingen, onze producten en diensten</div></div>
+</header>
+
+<div class="kantoorbalk" id="kantoorbalk"></div>
+
+<nav class="hoofd">
+  <div class="binnen">
+    <a href="./">Home</a>
+    <a href="nieuws.html" aria-current="page">Nieuws</a>
+    <a href="../">Voor adviseurs</a>
+  </div>
+</nav>
+
+<section class="filter" id="filterbalk">
+  <div class="binnen">
+    <input type="search" id="zoek" placeholder="Zoek in het nieuws" aria-label="Zoek in het nieuws">
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<main id="main"></main>
+
+<div class="voetje" id="voetje"></div>
+
+<footer class="voet">
+  <div class="binnen voet-rooster">
+    <div>
+      <strong>Financieel Alert</strong>
+      <p>Nieuwsdienst voor financieel adviseurs en hun particuliere relaties. Elke maand vier artikelen over pensioen, verzekeren, wonen en geld.</p>
+    </div>
+    <div>
+      <strong>Voor adviseurs</strong>
+      <ul>
+        <li><a href="../">Nieuwsbrief samenstellen</a></li>
+        <li><a href="../artikel.html">Artikel schrijven</a></li>
+        <li><a href="../bibliotheek.html">Artikelbibliotheek</a></li>
+        <li><a href="../edities.html">Voorbeeldedities</a></li>
+        <li><a href="../marketing.html">Marketingpakket</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Disclaimer</strong>
+      <p class="fijn">Het nieuws van Financieel Alert wordt met uiterste zorgvuldigheid opgesteld. Desondanks kunnen onjuistheden voorkomen in de teksten. De nieuwsdienst en de aangesloten adviseurs zijn op geen enkele wijze aansprakelijk voor schade als gevolg van onjuistheden in de tekst.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="nieuws-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var artikelen = window.NIEUWS || [];
+  var staat = { zoek: "", thema: "" };
+
+  /* Insluiten op de site van een adviseur: kantoorgegevens komen uit de URL. */
+  var par = new URLSearchParams(location.search);
+  var kantoor = {
+    naam: par.get("kantoor") || "", logo: par.get("logo") || "", tel: par.get("tel") || "",
+    mail: par.get("mail") || "", web: par.get("web") || "",
+    kleur: par.get("kleur") || "", accent: par.get("accent") || ""
+  };
+  var ingesloten = par.get("embed") === "1";
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function escAttr(v) { return esc(v).replace(/"/g, "&quot;"); }
+  function nlDatum(iso) {
+    var m = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+    var p = String(iso || "").split("-");
+    return p.length === 3 ? Number(p[2]) + " " + m[Number(p[1]) - 1] + " " + p[0] : "";
+  }
+  function kort(t, n) {
+    t = String(t || "");
+    return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+  }
+
+  function themas() {
+    var uniek = [];
+    artikelen.forEach(function (a) { if (a.thema && uniek.indexOf(a.thema) === -1) { uniek.push(a.thema); } });
+    return uniek;
+  }
+
+  function tekenChips() {
+    var h = document.getElementById("chips");
+    h.textContent = "";
+    themas().forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", staat.thema === t ? "true" : "false");
+      b.addEventListener("click", function () {
+        staat.thema = (staat.thema === t) ? "" : t;
+        tekenChips();
+        toon();
+      });
+      h.appendChild(b);
+    });
+  }
+
+  function gefilterd() {
+    var q = staat.zoek.toLowerCase().trim();
+    return artikelen.filter(function (a) {
+      if (staat.thema && a.thema !== staat.thema) { return false; }
+      if (!q) { return true; }
+      return (a.kop + " " + a.lead + " " + (a.thema || "")).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function kaartHtml(a) {
+    return '<a class="kaart" href="#' + escAttr(a.id) + '">' +
+      '<span class="beeld"><img src="' + escAttr(a.foto) + '" alt="" loading="lazy" width="360" height="240"></span>' +
+      '<span class="inhoud">' +
+      '<span class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</span>" +
+      '<span class="titel">' + esc(a.kop) + "</span>" +
+      '<span class="samenvatting">' + esc(kort(a.lead, 125)) + "</span>" +
+      '<span class="lees">Lees verder</span>' +
+      "</span></a>";
+  }
+
+  function overzicht() {
+    document.getElementById("filterbalk").hidden = false;
+    var lijst = gefilterd();
+
+    if (!lijst.length) {
+      document.getElementById("main").innerHTML =
+        '<section class="raster"><div class="binnen"><div class="leeg">Geen artikelen gevonden. Pas je zoekopdracht aan of kies een ander thema.</div></div></section>';
+      return;
+    }
+
+    var top = lijst[0], rest = lijst.slice(1);
+    var html =
+      '<section class="uitgelicht"><div class="binnen">' +
+      "<div>" +
+      '<p class="meta">' + esc(top.thema || "Nieuws") + " · " + esc(nlDatum(top.datum)) + "</p>" +
+      "<h2>" + esc(top.kop) + "</h2>" +
+      '<p class="lead">' + esc(top.lead) + "</p>" +
+      '<a class="knop-tekst" href="#' + escAttr(top.id) + '">Lees verder &gt;&gt;</a>' +
+      "</div>" +
+      '<img src="' + escAttr(top.foto) + '" alt="" width="360" height="240">' +
+      "</div></section>";
+
+    if (rest.length) {
+      html += '<section class="raster"><div class="binnen">' +
+        '<h2 class="sectie">Meer nieuws</h2>' +
+        '<div class="kaarten">' + rest.map(kaartHtml).join("") + "</div></div></section>";
+    }
+
+    document.getElementById("main").innerHTML = html;
+  }
+
+  var ICOON = "../assets/deel/";
+
+  function deelbalkHtml(kop, url) {
+    var u = encodeURIComponent(url), k = encodeURIComponent(kop);
+    var kanalen = [
+      ["WhatsApp", "whatsapp", "https://wa.me/?text=" + encodeURIComponent(kop + " " + url)],
+      ["LinkedIn", "linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u],
+      ["Facebook", "facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      ["E-mail", "email", "mailto:?subject=" + k + "&body=" + u]
+    ];
+    var knoppen = kanalen.map(function (x) {
+      return '<a href="' + x[2] + '" target="_blank" rel="noopener">' +
+        '<img src="' + ICOON + x[1] + '@2x.png" alt="" width="16" height="16">' + x[0] + "</a>";
+    }).join("");
+    return '<div class="deelbalk"><div class="deelknoppen">' +
+      '<span class="label">Deel deze pagina</span>' + knoppen +
+      '<button type="button" id="kopieerLink" data-url="' + escAttr(url) + '">' +
+      '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3.5H3a.5.5 0 0 0-.5.5v8"/></svg>' +
+      "Kopieer link</button>" +
+      '<span class="gelukt" id="kopieerMelding"></span></div></div>';
+  }
+
+  function blokHtml(b) {
+    if (b.h) { return "<h2>" + esc(b.h) + "</h2>"; }
+    if (b.ul) { return "<ul>" + b.ul.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+    return "<p>" + esc(b.p) + "</p>";
+  }
+
+  function artikel(a) {
+    document.getElementById("filterbalk").hidden = true;
+    var url = location.href.split("#")[0] + "#" + a.id;
+    var u = encodeURIComponent(url), k = encodeURIComponent(a.kop);
+
+    document.getElementById("main").innerHTML =
+      '<article class="artikel"><div class="binnen">' +
+      '<button class="terug" id="terug">&lt;&lt; Terug naar het nieuws</button>' +
+      '<img class="hero" src="' + escAttr(a.foto) + '" alt="" width="360" height="240">' +
+      "<h1>" + esc(a.kop) + "</h1>" +
+      '<p class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</p>" +
+      '<p class="lead">' + esc(a.lead) + "</p>" +
+      (a.body || []).map(blokHtml).join("") +
+      deelbalkHtml(a.kop, url) +
+      "</div></article>";
+
+    document.getElementById("terug").addEventListener("click", function () { location.hash = ""; });
+
+    var kopieer = document.getElementById("kopieerLink");
+    if (kopieer) {
+      kopieer.addEventListener("click", function () {
+        var melding = document.getElementById("kopieerMelding");
+        try {
+          navigator.clipboard.writeText(kopieer.getAttribute("data-url")).then(
+            function () { melding.textContent = "Link gekopieerd"; },
+            function () { melding.textContent = "Kopiëren lukte niet"; }
+          );
+        } catch (e) { melding.textContent = "Kopiëren lukte niet"; }
+        setTimeout(function () { melding.textContent = ""; }, 3000);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function toon() {
+    var id = (location.hash || "").replace(/^#/, "");
+    var gevonden = artikelen.filter(function (a) { return a.id === id; })[0];
+    if (gevonden) { artikel(gevonden); } else { overzicht(); }
+  }
+
+  document.getElementById("zoek").addEventListener("input", function (e) {
+    staat.zoek = e.target.value;
+    toon();
+  });
+
+  window.addEventListener("hashchange", toon);
+  function pasKantoorToe() {
+    if (kantoor.kleur && /^#?[0-9a-f]{3,6}$/i.test(kantoor.kleur)) {
+      var c = kantoor.kleur.charAt(0) === "#" ? kantoor.kleur : "#" + kantoor.kleur;
+      document.documentElement.style.setProperty("--navy", c);
+      document.documentElement.style.setProperty("--inkt", c);
+    }
+    if (kantoor.accent && /^#?[0-9a-f]{3,6}$/i.test(kantoor.accent)) {
+      var a = kantoor.accent.charAt(0) === "#" ? kantoor.accent : "#" + kantoor.accent;
+      document.documentElement.style.setProperty("--goud", a);
+    }
+    if (ingesloten) { document.body.classList.add("embed"); }
+
+    if (kantoor.naam || kantoor.logo) {
+      var links = kantoor.logo
+        ? '<img src="' + escAttr(kantoor.logo) + '" alt="' + escAttr(kantoor.naam) + '">'
+        : '<span class="naam">' + esc(kantoor.naam) + "</span>";
+      var rechts = [];
+      if (kantoor.tel) { rechts.push(esc(kantoor.tel)); }
+      if (kantoor.mail) { rechts.push('<a href="mailto:' + escAttr(kantoor.mail) + '">' + esc(kantoor.mail) + "</a>"); }
+      if (kantoor.web) {
+        rechts.push('<a href="' + escAttr(kantoor.web) + '" target="_blank" rel="noopener">' +
+          esc(String(kantoor.web).replace(/^https?:\/\//, "")) + "</a>");
+      }
+      document.getElementById("kantoorbalk").innerHTML =
+        '<div class="binnen"><div>' + links + '</div><div class="contact">' + rechts.join(" &nbsp;·&nbsp; ") + "</div></div>";
+      document.getElementById("voetje").innerHTML =
+        '<div class="binnen">Nieuws aangeboden door ' + esc(kantoor.naam || "uw adviseur") +
+        ". Het nieuws wordt met uiterste zorgvuldigheid opgesteld; aan de teksten kunnen geen rechten worden ontleend.</div>";
+    }
+  }
+
+  pasKantoorToe();
+  tekenChips();
+  toon();
+})();
+</script>
+</body>
+</html>
