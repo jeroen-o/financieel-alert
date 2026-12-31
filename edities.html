@@ -82,6 +82,15 @@ nav a:hover { color: #fff; }
   border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 7px 13px; border-radius: 3px; }
 .editie a.knop.licht { background: transparent; color: var(--ink); border-color: var(--line); }
 .editie a.knop:hover { filter: brightness(1.1); }
+
+.oud-kop { font-family: var(--display); font-size: 20px; margin: 34px 0 8px; }
+#oudCat { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
+.oud-lijst { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.oud-lijst li { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.oud-lijst a { color: var(--ink); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.oud-lijst a:hover, .oud-lijst a:focus-visible { text-decoration: underline; }
+.oud-lijst span { font-size: 12.5px; color: var(--ink-soft); }
+.oud-meer { margin: 14px 0 0; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); cursor: pointer; }
 </style>
 
 <header class="kop">
@@ -109,6 +118,18 @@ nav a:hover { color: #fff; }
   </div>
   <p class="leeg" id="leeg" hidden>Geen edities gevonden. Probeer een andere zoekterm.</p>
   <div class="raster" id="raster"></div>
+
+  <section id="oud" hidden>
+    <h2 class="oud-kop">Ouder archief</h2>
+    <p class="inleiding">Artikelen uit eerdere Financieel Alerts op financieel-alert.nl. De lijst is samengesteld uit zoekresultaten en is niet volledig: datum en editienummer ontbreken, de volgorde is die van het berichtnummer (nieuwste eerst). De links gaan naar het oorspronkelijke artikel.</p>
+    <div class="zoekbalk">
+      <input type="search" id="oudZoek" placeholder="Zoek in het oudere archief: schade, pensioen, hypotheek…" aria-label="Zoek in het oudere archief" autocomplete="off">
+      <select id="oudCat" aria-label="Onderwerp"></select>
+      <p class="teller" id="oudTeller" aria-live="polite"></p>
+    </div>
+    <ol class="oud-lijst" id="oudLijst"></ol>
+    <button type="button" class="oud-meer" id="oudMeer" hidden>Toon meer</button>
+  </section>
 </div>
 
 <script>
@@ -192,6 +213,38 @@ nav a:hover { color: #fff; }
     document.getElementById("raster").innerHTML =
       '<p style="color:var(--ink-soft)">Het overzicht kon niet geladen worden.</p>';
   });
+
+  /* ---------- ouder archief: titels en links uit zoekresultaten ---------- */
+  (function () {
+    var OUD = [], toon = 120;
+    function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function teken() {
+      var q = document.getElementById("oudZoek").value.toLowerCase().trim();
+      var cat = document.getElementById("oudCat").value;
+      var lijst = OUD.filter(function (a) {
+        return (!cat || a.categorie === cat) && (!q || (a.kop + " " + a.categorie).toLowerCase().indexOf(q) !== -1);
+      });
+      document.getElementById("oudLijst").innerHTML = lijst.slice(0, toon).map(function (a) {
+        return '<li><a href="' + e(a.link) + '" target="_blank" rel="noopener">' + e(a.kop) + "</a><span>" + e(a.categorie) + " · bericht " + a.id + "</span></li>";
+      }).join("");
+      document.getElementById("oudTeller").textContent = lijst.length + " van " + OUD.length + " artikelen";
+      document.getElementById("oudMeer").hidden = lijst.length <= toon;
+    }
+    fetch("artikelen/oud-archief.json").then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.length) { return; }
+      OUD = d;
+      var cats = [];
+      d.forEach(function (a) { if (cats.indexOf(a.categorie) === -1) { cats.push(a.categorie); } });
+      cats.sort();
+      document.getElementById("oudCat").innerHTML = '<option value="">Alle onderwerpen</option>' +
+        cats.map(function (c) { return "<option>" + e(c) + "</option>"; }).join("");
+      document.getElementById("oud").hidden = false;
+      teken();
+    }).catch(function () {});
+    document.getElementById("oudZoek").addEventListener("input", function () { toon = 120; teken(); });
+    document.getElementById("oudCat").addEventListener("change", function () { toon = 120; teken(); });
+    document.getElementById("oudMeer").addEventListener("click", function () { toon += 240; teken(); });
+  }());
 
   document.getElementById("zoek").addEventListener("input", filter);
 
