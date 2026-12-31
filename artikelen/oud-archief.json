@@ -36,6 +36,12 @@
 "categorie": "Wonen en hypotheek"
 },
 {
+"id": 10953,
+"kop": "RDW vereenvoudigt inzicht in historie van je auto",
+"link": "https://www.financieel-alert.nl/?p=10953",
+"categorie": "Auto en verkeer"
+},
+{
 "id": 10885,
 "kop": "Prijsplafond energie ingewikkeld, maar simpel te berekenen",
 "link": "https://www.financieel-alert.nl/?p=10885",
@@ -102,12 +108,6 @@
 "categorie": "Overig"
 },
 {
-"id": 9738,
-"kop": "Jubelton: 2022 zeker en mogelijk ook in 2023",
-"link": "https://www.financieel-alert.nl/?p=9738",
-"categorie": "Overig"
-},
-{
 "id": 9678,
 "kop": "Wat heeft je auto met je hypotheek te maken?",
 "link": "https://www.financieel-alert.nl/?p=9678",
@@ -120,12 +120,6 @@
 "categorie": "Pensioen en later"
 },
 {
-"id": 9564,
-"kop": "AOW-leeftijd in 2022: 66 jaar en 7 maanden",
-"link": "https://www.financieel-alert.nl/?p=9564",
-"categorie": "Pensioen en later"
-},
-{
 "id": 9546,
 "kop": "Hij komt er weer aan: de WOZ waardebepaling",
 "link": "https://www.financieel-alert.nl/?p=9546",
@@ -135,12 +129,6 @@
 "id": 9491,
 "kop": "Inboedel tijdelijk elders? Laat het ons weten",
 "link": "https://www.financieel-alert.nl/?p=9491",
-"categorie": "Schade en verzekeren"
-},
-{
-"id": 9407,
-"kop": "Inboedel tijdelijk elders? Laat het ons weten",
-"link": "https://www.financieel-alert.nl/?p=9407",
 "categorie": "Schade en verzekeren"
 },
 {
@@ -300,12 +288,6 @@
 "categorie": "Wonen en hypotheek"
 },
 {
-"id": 6472,
-"kop": "Hoe gaat uw verzekering om met storm?",
-"link": "https://www.financieel-alert.nl/?p=6472",
-"categorie": "Schade en verzekeren"
-},
-{
 "id": 6295,
 "kop": "Voorkom dubbele verzekering",
 "link": "https://www.financieel-alert.nl/?p=6295",
@@ -324,12 +306,6 @@
 "categorie": "Schade en verzekeren"
 },
 {
-"id": 6080,
-"kop": "Bij opzettelijk veroorzaakte schade meestal geen vergoeding",
-"link": "https://www.financieel-alert.nl/?p=6080",
-"categorie": "Schade en verzekeren"
-},
-{
 "id": 6026,
 "kop": "De rente stabiliseert?",
 "link": "https://www.financieel-alert.nl/?p=6026",
@@ -339,12 +315,6 @@
 "id": 6019,
 "kop": "Private-lease en uw bonus-malus positie",
 "link": "https://www.financieel-alert.nl/?p=6019",
-"categorie": "Auto en verkeer"
-},
-{
-"id": 5978,
-"kop": "Private-lease en uw bonus-malus positie",
-"link": "https://www.financieel-alert.nl/?p=5978",
 "categorie": "Auto en verkeer"
 },
 {
@@ -369,12 +339,6 @@
 "id": 5869,
 "kop": "De familie-hypotheek: Aantrekkelijk alternatief mits goed geregeld",
 "link": "https://www.financieel-alert.nl/?p=5869",
-"categorie": "Wonen en hypotheek"
-},
-{
-"id": 5807,
-"kop": "De familie-hypotheek: Aantrekkelijk alternatief mits goed geregeld",
-"link": "https://www.financieel-alert.nl/?p=5807",
 "categorie": "Wonen en hypotheek"
 },
 {
@@ -600,12 +564,6 @@
 "categorie": "Geld en belasting"
 },
 {
-"id": 3232,
-"kop": "Ruim de helft van samenwonenden heeft geen samenlevingscontract",
-"link": "https://www.financieel-alert.nl/?p=3232",
-"categorie": "Erven, schenken en relatie"
-},
-{
 "id": 3210,
 "kop": "Laat ons uw overlijdensrisicoverzekering controleren",
 "link": "https://www.financieel-alert.nl/?p=3210",
@@ -676,12 +634,6 @@
 "kop": "Advies: gebruik de app KopieID",
 "link": "https://www.financieel-alert.nl/?p=2465",
 "categorie": "Overig"
-},
-{
-"id": 2457,
-"kop": "Wat heeft private lease van uw auto te maken met uw hypotheek?",
-"link": "https://www.financieel-alert.nl/?p=2457",
-"categorie": "Auto en verkeer"
 },
 {
 "id": 2421,
@@ -786,12 +738,6 @@
 "categorie": "Wonen en hypotheek"
 },
 {
-"id": 1181,
-"kop": "Hypotheken: 30 jaar rente vast en verhuizen",
-"link": "https://www.financieel-alert.nl/?p=1181",
-"categorie": "Wonen en hypotheek"
-},
-{
 "id": 1102,
 "kop": "Houd bij woonlasten rekening met periodieke bijdrage VvE",
 "link": "https://www.financieel-alert.nl/?p=1102",
@@ -820,6 +766,12 @@
 "kop": "GPS Zender op E-bike: een wapen tegen diefstal",
 "link": "https://www.financieel-alert.nl/?p=751",
 "categorie": "Auto en verkeer"
+},
+{
+"id": 605,
+"kop": "Zet ConsuWijzer.nl bij uw favorieten",
+"link": "https://www.financieel-alert.nl/?p=605",
+"categorie": "Overig"
 },
 {
 "id": 601,
@@ -864,22 +816,10 @@
 "categorie": "Overig"
 },
 {
-"id": 438,
-"kop": "Ouders mogen kinderen financieel ondersteunen bij studie",
-"link": "https://www.financieel-alert.nl/?p=438",
-"categorie": "Geld en belasting"
-},
-{
 "id": 427,
 "kop": "Zorgverzekering: laat ons voor u de beste keuze maken",
 "link": "https://www.financieel-alert.nl/?p=427",
 "categorie": "Zorg en inkomen"
-},
-{
-"id": 425,
-"kop": "Waarom is de einddatum van uw hypotheek voor u van belang?",
-"link": "https://www.financieel-alert.nl/?p=425",
-"categorie": "Wonen en hypotheek"
 },
 {
 "id": 407,

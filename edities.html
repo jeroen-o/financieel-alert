@@ -225,7 +225,7 @@ nav a:hover { color: #fff; }
         return (!cat || a.categorie === cat) && (!q || (a.kop + " " + a.categorie).toLowerCase().indexOf(q) !== -1);
       });
       document.getElementById("oudLijst").innerHTML = lijst.slice(0, toon).map(function (a) {
-        return '<li><a href="' + e(a.link) + '" target="_blank" rel="noopener">' + e(a.kop) + "</a><span>" + e(a.categorie) + " · bericht " + a.id + "</span></li>";
+        return '<li><a href="' + e(a.link) + '" target="_blank" rel="noopener">' + e(a.kop) + "</a><span>" + e(a.categorie) + " \u00b7 bericht " + a.id + "</span></li>";
       }).join("");
       document.getElementById("oudTeller").textContent = lijst.length + " van " + OUD.length + " artikelen";
       document.getElementById("oudMeer").hidden = lijst.length <= toon;
