@@ -62,3 +62,5 @@ Na een wijziging: `node --check` op het uitgepakte script en `ast.parse` op `bui
   (202612) en `editie_label`, omdat het echte editienummer onbekend is. De intro is door
   Claude geschreven, niet door de redactie; de foto's komen uit de fotobank.
 - In de teksten van 424 zijn zes tikfouten hersteld (o.a. "werkgeen pensioen").
+- `artikelen/oud-archief.json` (blok "Ouder archief" op `edities.html`) bevat alleen titels en links van oude
+  artikelen, verzameld uit zoekresultaten. Niet volledig; datum, editienummer en tekst ontbreken.

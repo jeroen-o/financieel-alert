@@ -156,12 +156,6 @@
 "categorie": "Overig"
 },
 {
-"id": 8872,
-"kop": "Sander Doensen",
-"link": "https://www.financieel-alert.nl/?p=8872",
-"categorie": "Overig"
-},
-{
 "id": 8737,
 "kop": "Wij stellen ons graag aan je voor. Deze maand: Sander Doensen",
 "link": "https://www.financieel-alert.nl/?p=8737",
@@ -282,10 +276,16 @@
 "categorie": "Schade en verzekeren"
 },
 {
-"id": 6483,
+"id": 6605,
 "kop": "Wel hoge huur, maar geen lage hypotheek?",
-"link": "https://www.financieel-alert.nl/?p=6483",
+"link": "https://www.financieel-alert.nl/?p=6605",
 "categorie": "Wonen en hypotheek"
+},
+{
+"id": 6410,
+"kop": "Hoofdelijk aansprakelijkheid niet altijd even eerlijk",
+"link": "https://www.financieel-alert.nl/?p=6410",
+"categorie": "Schade en verzekeren"
 },
 {
 "id": 6295,
@@ -852,10 +852,22 @@
 "categorie": "Zorg en inkomen"
 },
 {
+"id": 271,
+"kop": "Hij heeft altijd in de garage gestaan…",
+"link": "https://www.financieel-alert.nl/?p=271",
+"categorie": "Overig"
+},
+{
 "id": 267,
 "kop": "Niet alles is (nog) verzekerbaar",
 "link": "https://www.financieel-alert.nl/?p=267",
 "categorie": "Schade en verzekeren"
+},
+{
+"id": 9,
+"kop": "Bestuurdersaansprakelijkheidsverzekering voor bestuurders van belang",
+"link": "https://www.financieel-alert.nl/?p=9",
+"categorie": "Auto en verkeer"
 },
 {
 "id": 7,
