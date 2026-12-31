@@ -57,6 +57,7 @@ Na een wijziging: `node --check` op het uitgepakte script en `ast.parse` op `bui
   de tweede week van de maand.
 - Alleen het erfbelastingartikel heeft zijn echte link (`?p=16649`); de andere drie
   verwijzen naar de eigen nieuwssite.
-- De drie schadeteksten van december 2026 staan in het archief en op de nieuwssite, maar
-  zijn nog geen editie: nummer en code ontbreken.
+- De schade-editie van december 2026 (`edities/202612_sch.json`) heeft een eigen nummer
+  (202612) en `editie_label`, omdat het echte editienummer onbekend is. De intro is door
+  Claude geschreven, niet door de redactie; de foto's komen uit de fotobank.
 - In de teksten van 424 zijn zes tikfouten hersteld (o.a. "werkgeen pensioen").

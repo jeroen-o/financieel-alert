@@ -118,7 +118,7 @@ nav a:hover { color: #fff; }
   var EXTRA = {};   /* link -> lead en trefwoorden uit het archief */
 
   function hooi(e) {
-    var delen = ["editie " + e.editie, e.code, e.datum, nlDatum(e.datum)];
+    var delen = ["editie " + e.editie, e.label || "", e.code, e.datum, nlDatum(e.datum)];
     (e.artikelen || []).forEach(function (a) {
       delen.push(a.kop, a.categorie, EXTRA[a.link] || "");
     });
@@ -169,7 +169,7 @@ nav a:hover { color: #fff; }
           '<a class="knop licht" href="' + map + 'mailchimp.html" target="_blank" rel="noopener">Mailchimp</a>'
         : "";
       return '<article class="editie">' +
-        '<div class="mini"><span class="nr">Editie ' + e.editie + "</span>" + mini + "</div>" +
+        '<div class="mini"><span class="nr">' + esc(e.label || ("Editie " + e.editie)) + "</span>" + mini + "</div>" +
         '<div class="inhoud">' +
         '<p class="datum">' + esc(nlDatum(e.datum)) + "</p>" +
         "<ul>" + koppen + "</ul>" +

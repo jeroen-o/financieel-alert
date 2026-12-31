@@ -1,0 +1,66 @@
+{
+  "editie": 202612,
+  "code": "sch",
+  "editie_label": "Schade · december 2026",
+  "titel": "Schadenieuws: thuisbatterij, terugroepactie en VvE",
+  "header_src": "https://jeroen-o.github.io/financieel-alert/assets/banner-financieel-alert.png",
+  "kantoor": {
+    "naam": "Voorbeeld Financieel Advies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/financieel-alert/assets/logo-voorbeeld-advieskantoor.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Thuisbatterij, terugroepactie en VvE: ben je goed verzekerd?",
+    "alineas": [
+      "Verzekeringen bewegen mee met hoe je woont en rijdt. Heb je een thuisbatterij of denk je erover? Dan is het goed om te weten onder welke verzekering die valt en welke eisen je verzekeraar stelt.",
+      "Ook lees je wat een terugroepactie van je autofabrikant betekent voor je autoverzekering. En we staan stil bij conflicten binnen een Vereniging van Eigenaars, en wanneer een rechtsbijstandverzekering dan zinvol kan zijn.",
+      "Wil je weten wat dit voor jouw verzekeringen betekent? Neem gerust contact met ons op."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Hoe zit het met de thuisbatterij en jouw verzekeringen?",
+    "categorie": "Wonen en energie",
+    "tekst": "Overweeg je een thuisbatterij, of heb je er al een? Dan ben je in goed gezelschap, want het aantal thuisbatterijen in Nederland stijgt snel.",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#hoe-zit-het-met-de-thuisbatterij-en-jouw-verzekeringen",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Wanneer de dealer je vraagt om met je auto langs te komen",
+      "categorie": "Auto en verkeer",
+      "tekst": "In 2025 kregen ongeveer 400.000 autobezitters in Nederland bericht dat hun auto mogelijk een gebrek had. Dat meldt de Rijksdienst voor het Wegverkeer (RDW).",
+      "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#wanneer-de-dealer-je-vraagt-om-met-je-auto-langs-te-komen",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Steeds vaker juridische conflicten binnen VvE’s",
+      "categorie": "Rechtsbijstand",
+      "tekst": "Nederland telt ongeveer 150.000 Verenigingen van Eigenaars (VvE’s). Samen vertegenwoordigen zij circa 1,6 miljoen woningen.",
+      "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#steeds-vaker-juridische-conflicten-binnen-vves",
+      "afbeelding": "foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over jouw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij je een advies op maat kunnen geven."
+  },
+  "afmeld_link": "https://www.financieel-alert.nl/afmelden",
+  "disclaimer": "Wij hebben Financieel Alert met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

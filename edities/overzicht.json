@@ -26,5 +26,29 @@
     "categorie": "Pensioen"
    }
   ]
+ },
+ {
+  "editie": 202612,
+  "code": "sch",
+  "label": "Schade · december 2026",
+  "datum": "2026-12-08",
+  "herbouwd": true,
+  "artikelen": [
+   {
+    "kop": "Hoe zit het met de thuisbatterij en jouw verzekeringen?",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#hoe-zit-het-met-de-thuisbatterij-en-jouw-verzekeringen",
+    "categorie": "Wonen en energie"
+   },
+   {
+    "kop": "Wanneer de dealer je vraagt om met je auto langs te komen",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#wanneer-de-dealer-je-vraagt-om-met-je-auto-langs-te-komen",
+    "categorie": "Auto en verkeer"
+   },
+   {
+    "kop": "Steeds vaker juridische conflicten binnen VvE’s",
+    "link": "https://jeroen-o.github.io/financieel-alert/site/nieuws.html#steeds-vaker-juridische-conflicten-binnen-vves",
+    "categorie": "Rechtsbijstand"
+   }
+  ]
  }
 ]

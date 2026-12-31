@@ -147,7 +147,7 @@ window.NIEUWS = [
     "kop": "Hoe zit het met de thuisbatterij en jouw verzekeringen?",
     "lead": "Overweeg je een thuisbatterij, of heb je er al een? Dan ben je in goed gezelschap, want het aantal thuisbatterijen in Nederland stijgt snel. Minder bekend is dat zo’n batterij ook gevolgen heeft voor je verzekeringen.",
     "datum": "2026-12-08",
-    "foto": "../assets/fotobank/batterijen-laadniveau.jpg",
+    "foto": "../edities/202612_sch/foto's/img1.jpg",
     "thema": "Wonen en energie",
     "body": [
       {
@@ -181,7 +181,7 @@ window.NIEUWS = [
     "kop": "Wanneer de dealer je vraagt om met je auto langs te komen",
     "lead": "In 2025 kregen ongeveer 400.000 autobezitters in Nederland bericht dat hun auto mogelijk een gebrek had. Dat meldt de Rijksdienst voor het Wegverkeer (RDW). Zo’n terugroepactie kan ook gevolgen hebben voor je autoverzekering.",
     "datum": "2026-12-08",
-    "foto": "../assets/fotobank/auto-onderhoud-motor.jpg",
+    "foto": "../edities/202612_sch/foto's/img2.jpg",
     "thema": "Auto en verkeer",
     "body": [
       {
@@ -215,7 +215,7 @@ window.NIEUWS = [
     "kop": "Steeds vaker juridische conflicten binnen VvE’s",
     "lead": "Nederland telt ongeveer 150.000 Verenigingen van Eigenaars (VvE’s). Samen vertegenwoordigen zij circa 1,6 miljoen woningen. Het aantal juridische conflicten binnen deze VvE’s neemt sterk toe.",
     "datum": "2026-12-08",
-    "foto": "../assets/fotobank/appartementen-met-groen-vve.jpg",
+    "foto": "../edities/202612_sch/foto's/img3.jpg",
     "thema": "Rechtsbijstand",
     "body": [
       {

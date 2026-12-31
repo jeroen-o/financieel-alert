@@ -348,6 +348,7 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
   ];
 
   var teasers = JSON.parse(JSON.stringify(TEASER_START));
+  var editieLabel = "";   /* eigen tekst rechts in de kopbalk, komt mee uit de JSON; leeg = "Editie <nr>" */
 
   function $(id) { return document.getElementById(id); }
 
@@ -421,6 +422,7 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
   function lees() {
     return {
       editie: Number($("editie").value) || 0,
+      editie_label: editieLabel,
       code: $("code").value.trim(),
       titel: $("titel").value,
       header_src: $("header").value,
@@ -738,7 +740,7 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
     var hoofd = d.hoofdartikel;
     var hoofdSrc = mc ? absUrl(hoofd.afbeelding, d) : hoofd.afbeelding;
     var hoofdLabel = "Uitgelicht" + (String(hoofd.categorie || "").trim() ? " \u00b7 " + hoofd.categorie : "");
-    var editie = d.editie ? "Editie " + esc(d.editie) : "";
+    var editie = d.editie_label ? esc(d.editie_label) : (d.editie ? "Editie " + esc(d.editie) : "");
     var ctaZin = (String(cta.linktekst || "") + String(cta.na || "")).trim();
     ctaZin = ctaZin ? '\n      <p style="margin:0 0 18px 0; color:#ffffff;">' + esc(ctaZin) + '</p>' : '';
     var bel = k.telefoon ? '\n      <p style="margin:16px 0 0 0; font-size:15px; color:#ffffff;">Of bel ' +
@@ -1116,6 +1118,7 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
     if (!d) { return; }
     try {
       $("editie").value = d.editie || "";
+      editieLabel = d.editie_label || "";
       $("code").value = d.code || "";
       $("titel").value = d.titel || "";
       $("header").value = d.header_src || "https://jeroen-o.github.io/financieel-alert/assets/banner-financieel-alert.png";

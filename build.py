@@ -339,7 +339,7 @@ def body(data, mc) -> str:
     hoofd_label = "Uitgelicht" + (f" · {hoofd['categorie']}" if str(hoofd.get("categorie") or "").strip() else "")
     teasers = "\n".join(teaser_html(t, data, mc, i + 1, pal) for i, t in enumerate(data["teasers"]))
     afmeld = "*|UNSUB|*" if mc else attr(data.get("afmeld_link"))
-    editie = f"Editie {esc(data.get('editie'))}" if data.get("editie") else ""
+    editie = esc(data.get("editie_label")) if data.get("editie_label") else (f"Editie {esc(data.get('editie'))}" if data.get("editie") else "")
     cta_zin = (str(cta.get("linktekst") or "") + str(cta.get("na") or "")).strip()
     cta_zin = f'\n      <p style="margin:0 0 18px 0; color:#ffffff;">{esc(cta_zin)}</p>' if cta_zin else ""
     bel = (f'\n      <p style="margin:16px 0 0 0; font-size:15px; color:#ffffff;">Of bel '
