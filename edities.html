@@ -85,11 +85,14 @@ nav a:hover { color: #fff; }
 
 .oud-kop { font-family: var(--display); font-size: 20px; margin: 34px 0 8px; }
 #oudCat { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
-.oud-lijst { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
-.oud-lijst li { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
-.oud-lijst a { color: var(--ink); font-weight: 600; font-size: 14.5px; text-decoration: none; }
-.oud-lijst a:hover, .oud-lijst a:focus-visible { text-decoration: underline; }
+.oud-lijst { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.oud-lijst li { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+.oud-lijst img { width: 100%; height: auto; aspect-ratio: 424 / 282; object-fit: cover; display: block; }
+.oud-lijst div { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.oud-lijst h3 { font-family: var(--display); font-size: 16px; line-height: 1.3; margin: 0; flex: 1; }
 .oud-lijst span { font-size: 12.5px; color: var(--ink-soft); }
+.oud-lijst a { font-size: 14px; font-weight: 600; text-decoration: underline; }
+.oud-lijst .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .oud-meer { margin: 14px 0 0; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); cursor: pointer; }
 </style>
 
@@ -121,7 +124,7 @@ nav a:hover { color: #fff; }
 
   <section id="oud" hidden>
     <h2 class="oud-kop">Ouder archief</h2>
-    <p class="inleiding">Artikelen uit eerdere Financieel Alerts op financieel-alert.nl. De lijst is samengesteld uit zoekresultaten en is niet volledig: datum en editienummer ontbreken, de volgorde is die van het berichtnummer (nieuwste eerst). De links gaan naar het oorspronkelijke artikel.</p>
+    <p class="inleiding">Artikelen uit eerdere Financieel Alerts op financieel-alert.nl. De lijst is samengesteld uit zoekresultaten en is niet volledig. De teksten staan hier nog niet: de kaart verwijst naar het oorspronkelijke artikel. De foto's komen uit de eigen fotobank en zijn op onderwerp gekozen, het zijn niet de originele beelden.</p>
     <div class="zoekbalk">
       <input type="search" id="oudZoek" placeholder="Zoek in het oudere archief: schade, pensioen, hypotheek…" aria-label="Zoek in het oudere archief" autocomplete="off">
       <select id="oudCat" aria-label="Onderwerp"></select>
@@ -216,7 +219,7 @@ nav a:hover { color: #fff; }
 
   /* ---------- ouder archief: titels en links uit zoekresultaten ---------- */
   (function () {
-    var OUD = [], toon = 120;
+    var OUD = [], toon = 48;
     function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function teken() {
       var q = document.getElementById("oudZoek").value.toLowerCase().trim();
@@ -225,7 +228,9 @@ nav a:hover { color: #fff; }
         return (!cat || a.categorie === cat) && (!q || (a.kop + " " + a.categorie).toLowerCase().indexOf(q) !== -1);
       });
       document.getElementById("oudLijst").innerHTML = lijst.slice(0, toon).map(function (a) {
-        return '<li><a href="' + e(a.link) + '" target="_blank" rel="noopener">' + e(a.kop) + "</a><span>" + e(a.categorie) + " \u00b7 bericht " + a.id + "</span></li>";
+        return '<li><img src="assets/fotobank/' + e(a.foto || "") + '" alt="" width="424" height="282" loading="lazy">' +
+          '<div><span>' + e(a.categorie) + '</span><h3>' + e(a.kop) + '</h3>' +
+          '<a href="' + e(a.link) + '" target="_blank" rel="noopener">Lees op financieel-alert.nl<span class="sr"> \u2013 ' + e(a.kop) + "</span></a></div></li>";
       }).join("");
       document.getElementById("oudTeller").textContent = lijst.length + " van " + OUD.length + " artikelen";
       document.getElementById("oudMeer").hidden = lijst.length <= toon;
@@ -241,9 +246,9 @@ nav a:hover { color: #fff; }
       document.getElementById("oud").hidden = false;
       teken();
     }).catch(function () {});
-    document.getElementById("oudZoek").addEventListener("input", function () { toon = 120; teken(); });
-    document.getElementById("oudCat").addEventListener("change", function () { toon = 120; teken(); });
-    document.getElementById("oudMeer").addEventListener("click", function () { toon += 240; teken(); });
+    document.getElementById("oudZoek").addEventListener("input", function () { toon = 48; teken(); });
+    document.getElementById("oudCat").addEventListener("change", function () { toon = 48; teken(); });
+    document.getElementById("oudMeer").addEventListener("click", function () { toon += 96; teken(); });
   }());
 
   document.getElementById("zoek").addEventListener("input", filter);
