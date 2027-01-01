@@ -59,24 +59,6 @@ def stijl(pal) -> str:
         "  .rechts p { text-align:left !important; }",
         "  h1 { font-size:24px !important; line-height:31px !important; }",
         "}",
-        "@media (prefers-color-scheme: dark) {",
-        f"  body, .bg {{ background-color:{d['bg']} !important; }}",
-        f"  .kaart {{ background-color:{d['kaart']} !important; }}",
-        f"  p, td {{ color:{d['inkt']} !important; }}",
-        f"  h1, h2 {{ color:{d['inkt']} !important; }}",
-        f"  a {{ color:{pal['donker_link']} !important; }}",
-        f"  a:focus-visible {{ outline-color:{pal['donker_link']}; }}",
-        f"  .zacht, .voet p, .voet td {{ color:{d['zacht']} !important; }}",
-        f"  .intro {{ background-color:{d['tint']} !important; }}",
-        f"  .label span {{ background-color:{d['tint']} !important; color:{d['inkt']} !important; }}",
-        f"  .lijn {{ border-color:{d['lijn']} !important; }}",
-        f"  .knop {{ background-color:{pal['donker_knop']} !important; }}",
-        f"  .knop a {{ color:{d['knop_tekst']} !important; }}",
-        f"  .knop-rand {{ border-color:{pal['donker_link']} !important; }}",
-        "  .kopbalk p, .cta p, .cta h2, .cta a { color:#ffffff !important; }",
-        f"  .cta .knop-wit a {{ color:{pal['kop']} !important; }}",
-        "  .logovlak { background-color:#ffffff; border-radius:6px; padding:6px 8px; }",
-        "}",
     ])
 
 TOEGESTAAN = ("strong", "em", "b", "i")
@@ -440,8 +422,8 @@ def volledige_html(data, mc=False) -> str:
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="light dark" />
-<meta name="supported-color-schemes" content="light dark" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light only" />
 <title>{titel}</title>
 {og}<style type="text/css">
   {stijl(palet(data))}

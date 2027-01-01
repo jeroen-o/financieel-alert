@@ -23,21 +23,6 @@
   --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
-    --navy: #8fa6cc; --goud: #8fe3ec; --blauw: #58c0e0;
-    --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
-  --navy: #8fa6cc; --goud: #8fe3ec; --blauw: #58c0e0;
-  --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
 
@@ -485,24 +470,6 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
       '  .rechts { padding-top:10px !important; }',
       '  .rechts p { text-align:left !important; }',
       '  h1 { font-size:24px !important; line-height:31px !important; }',
-      '}',
-      '@media (prefers-color-scheme: dark) {',
-      '  body, .bg { background-color:' + d.bg + ' !important; }',
-      '  .kaart { background-color:' + d.kaart + ' !important; }',
-      '  p, td { color:' + d.inkt + ' !important; }',
-      '  h1, h2 { color:' + d.inkt + ' !important; }',
-      '  a { color:' + pal.donkerLink + ' !important; }',
-      '  a:focus-visible { outline-color:' + pal.donkerLink + '; }',
-      '  .zacht, .voet p, .voet td { color:' + d.zacht + ' !important; }',
-      '  .intro { background-color:' + d.tint + ' !important; }',
-      '  .label span { background-color:' + d.tint + ' !important; color:' + d.inkt + ' !important; }',
-      '  .lijn { border-color:' + d.lijn + ' !important; }',
-      '  .knop { background-color:' + pal.donkerKnop + ' !important; }',
-      '  .knop a { color:' + d.knopTekst + ' !important; }',
-      '  .knop-rand { border-color:' + pal.donkerLink + ' !important; }',
-      '  .kopbalk p, .cta p, .cta h2, .cta a { color:#ffffff !important; }',
-      '  .cta .knop-wit a { color:' + pal.kop + ' !important; }',
-      '  .logovlak { background-color:#ffffff; border-radius:6px; padding:6px 8px; }',
       '}'
     ].join("\n  ");
   }
@@ -833,8 +800,8 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
       '<' + H + '>',
       '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />',
       '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-      '<meta name="color-scheme" content="light dark" />',
-      '<meta name="supported-color-schemes" content="light dark" />',
+      '<meta name="color-scheme" content="light only" />',
+      '<meta name="supported-color-schemes" content="light only" />',
       '<title>' + (mc ? '*|MC:SUBJECT|*' : esc(d.titel)) + '</title>',
       '<style type="text/css">',
       '  ' + stijl(palet(d)),
@@ -973,7 +940,7 @@ Wil je weten wat deze onderwerpen voor jou kunnen betekenen? Neem contact met on
     huidig.mailchimp = volledigeHtml(d, true);
     huidig.json = JSON.stringify(d, null, 2);
 
-    $("preview").srcdoc = '<!DOCTYPE html><html lang="nl"><meta name="color-scheme" content="light dark"><style>' + stijl(palet(d)) + '</style>' + body(d, true, false);
+    $("preview").srcdoc = '<!DOCTYPE html><html lang="nl"><meta name="color-scheme" content="light only"><style>' + stijl(palet(d)) + '</style>' + body(d, true, false);
     setTimeout(schaalPreview, 60);
     $("padTekst").textContent = "nwkr/" + (d.editie || "000") + "_" + (d.code || "xxx") + "/index.html";
 

@@ -22,18 +22,6 @@
   --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
-    --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
-  --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
 
@@ -214,7 +202,7 @@ td.cijfer { font-variant-numeric: tabular-nums; white-space: nowrap; }
     <div class="paneel-body">
       <p>Het doel is <strong>WCAG 2.2 niveau AA</strong>. De punten hieronder komen uit een eerste doorlichting van het ontwerp en zijn in de bestanden op deze pagina verwerkt, tenzij anders vermeld. Dit is geen formele audit: een toets met toetsenbord, schermlezer (NVDA of VoiceOver), 200% zoom en een paar echte lezers hoort er nog bij.</p>
       <table class="nd-tabel"><thead><tr><th scope="col">Punt in het ontwerp</th><th scope="col">Oplossing</th><th scope="col">Stand</th></tr></thead><tbody><tr><td>Link “Alle artikelen” haalt 4,4:1 op zand</td><td>Tekstlinks in <code>#08706A</code> (5,4:1 op zand)</td><td>verwerkt</td></tr><tr><td>Zoekveld zonder focusrand, geen eigen focusstijl</td><td>Zichtbare focusring op elk bedieningselement, ook op donkere vlakken</td><td>verwerkt</td></tr><tr><td>Actief menu-item alleen in kleur</td><td>Onderstreept en <code>aria-current="page"</code></td><td>verwerkt</td></tr><tr><td>Filterknoppen melden hun stand niet en verliezen de focus</td><td><code>aria-pressed</code>, en de focus blijft op de gekozen knop</td><td>verwerkt</td></tr><tr><td>Aantal resultaten verandert stil</td><td>Teller in een <code>role="status"</code>-gebied</td><td>verwerkt</td></tr><tr><td>Aanmeldveld met alleen een placeholder, “Aanmelden” is een link</td><td>Formulier met zichtbaar label, verzendknop en <code>autocomplete="email"</code></td><td>verwerkt</td></tr><tr><td>Rand van het sorteermenu is 1,3:1</td><td>Rand in <code>#768196</code></td><td>verwerkt</td></tr><tr><td>Vaste kop en tabbalk kunnen de focus afdekken</td><td><code>scroll-padding</code> boven en onder</td><td>verwerkt</td></tr><tr><td>Koppen slaan een niveau over</td><td>Niveaus op volgorde in nieuwsbrief en zoekpagina</td><td>verwerkt</td></tr><tr><td>Herhaalde “Lees verder” en pijlen die worden voorgelezen</td><td>Artikeltitel erbij voor schermlezers, pijlen verborgen</td><td>verwerkt</td></tr><tr><td>Zijwaarts scrollende filterknoppen</td><td>Filters en menu lopen door op een tweede regel</td><td>verwerkt</td></tr><tr><td>Kleine letters van 12 tot 13 px</td><td>Minimaal 14 px</td><td>verwerkt; omzetten naar <code>rem</code> staat nog open</td></tr><tr><td>Mobiele begroeting met <code>display: contents</code></td><td>Veiliger opmaak</td><td>niet van toepassing: komt in deze bestanden niet voor</td></tr><tr><td>Vast menu onderin op mobiel (zie de schermbeelden)</td><td>Nog te bouwen; de schermbeelden zijn een ontwerp</td><td>open</td></tr></tbody></table>
-      <p style="margin-top:14px"><strong>Voor de e-mailversie</strong> (nog te maken): opmaaktabellen met <code>role="presentation"</code>, echte koppen, tekst als tekst en niet in een afbeelding, een logische leesvolgorde als kolommen stapelen, een platte-tekstversie en een controle in donkere modus.</p>
+      <p style="margin-top:14px"><strong>Voor de e-mailversie</strong> (nog te maken): opmaaktabellen met <code>role="presentation"</code>, echte koppen, tekst als tekst en niet in een afbeelding, een logische leesvolgorde als kolommen stapelen, en een platte-tekstversie. Een donkere modus krijgt de nieuwsbrief niet.</p>
       <p><strong>Compliance, niet getoetst:</strong> sinds 28 juni 2025 geldt de Europese toegankelijkheidswet, in Nederland voor financiële diensten onder toezicht van de AFM. Of een kantoor eronder valt, hangt af van de dienst en van de omvang (micro-ondernemingen zijn uitgezonderd). Een losse nieuwsbrief valt er mogelijk buiten; pagina's die naar het afsluiten van een overeenkomst leiden mogelijk wel. Laat dit per kantoor juridisch beoordelen.</p>
     </div>
   </div>

@@ -13,6 +13,7 @@ Eigenaar: Jeroen Oversteegen. Werktaal Nederlands — code, commits, comments en
   (de bibliotheekpagina gebruikt het wel, met try/catch).
 - Nederlandse getalsnotatie (€ 1.234,56).
 - AFM- of compliancegevoelige claims expliciet markeren en het risico benoemen.
+- Geen donkere modus: nieuwsbrief, werkpagina's en site blijven licht, ook als het systeem op donker staat.
 
 ## Structuur
 
